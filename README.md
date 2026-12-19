@@ -674,7 +674,7 @@ div:has(> .surface-composer-card) > :first-child::after {
 div:has(> .surface-composer-card):not(:has([data-testid="input-cancel-button"])):has(textarea[placeholder]:not(:placeholder-shown))::before,
 div:has(> .surface-composer-card):not(:has([data-testid="input-cancel-button"])):has(button[aria-label*="send" i]:not(:disabled))::before,
 div:has(> .surface-composer-card):not(:has([data-testid="input-cancel-button"])):has([data-testid*="send" i]:not(:disabled))::before {
-  right: -245px;
+  right: -247px;
   opacity: 0.72;
   transition: opacity 0.55s ease, right 0.95s cubic-bezier(0.37, 0, 0.63, 1) 0.18s;
 }
@@ -682,14 +682,14 @@ div:has(> .surface-composer-card):not(:has([data-testid="input-cancel-button"]))
 div:has(> .surface-composer-card):not(:has([data-testid="input-cancel-button"])):has(textarea[placeholder]:not(:placeholder-shown))::after,
 div:has(> .surface-composer-card):not(:has([data-testid="input-cancel-button"])):has(button[aria-label*="send" i]:not(:disabled))::after,
 div:has(> .surface-composer-card):not(:has([data-testid="input-cancel-button"])):has([data-testid*="send" i]:not(:disabled))::after {
-  right: -245px;
+  right: -247px;
   transition: opacity 0.5s ease, right 0.95s cubic-bezier(0.37, 0, 0.63, 1) 0.18s;
 }
 
 div:has(> .surface-composer-card):not(:has([data-testid="input-cancel-button"])):has(textarea[placeholder]:not(:placeholder-shown)) > :first-child::before,
 div:has(> .surface-composer-card):not(:has([data-testid="input-cancel-button"])):has(button[aria-label*="send" i]:not(:disabled)) > :first-child::before,
 div:has(> .surface-composer-card):not(:has([data-testid="input-cancel-button"])):has([data-testid*="send" i]:not(:disabled)) > :first-child::before {
-  right: -68px;
+  right: -70px;
   transition: right 0.95s cubic-bezier(0.37, 0, 0.63, 1) 0.18s;
   transform-origin: center 4px;
   animation:
@@ -712,14 +712,14 @@ div:has(> .surface-composer-card):not(:has([data-testid="input-cancel-button"]))
   animation: none;
 }
 
-/* Keep the same +5px right anchor while flying so takeoff launches straight up */
+/* Keep the same right anchor while flying (+2px right tweak) so takeoff launches straight up */
 div:has(> .surface-composer-card [data-testid="input-cancel-button"])::before,
 div:has(> .surface-composer-card [data-testid="input-cancel-button"])::after {
-  right: -245px;
+  right: -247px;
 }
 
 div:has(> .surface-composer-card [data-testid="input-cancel-button"]) > :first-child::before {
-  right: -68px;
+  right: -70px;
   transform-origin: center 4px;
   animation:
     op-rocket-launch 0.48s linear 1 forwards,
