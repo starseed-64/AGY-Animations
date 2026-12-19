@@ -1,6 +1,11 @@
-# Antigravity Animations
+# AGY-Animations
 
-A collection of pure-CSS UI animations and custom themes for **Google Antigravity** (via [Agy Powertools](https://github.com/starseed-64/Antigravity-Animations)). Zero runtime scripts — drop in a CSS file and it hot-reloads within ~4 seconds.
+A collection of pure-CSS UI animations and custom themes for **Google Antigravity** powered by the **Agy Powertools** addon. Zero runtime scripts — drop in a CSS file and it hot-reloads within ~4 seconds.
+
+## Required Addon
+
+- **Agy Powertools (`agy-powertools`)** — Antigravity plugin that provides persistent, hot-reloaded Custom CSS themes stored outside the plugin install folder so updates never overwrite your animations.
+  - Install **Agy Powertools** inside Antigravity via the **Plugins Manager / Agent Marketplace**, then open **Powertools → Settings → General → Custom CSS**.
 
 ## Animations
 
