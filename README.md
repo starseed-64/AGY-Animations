@@ -33,7 +33,7 @@ A 4-state pixel rocket & alien companion animation that sits above your composer
 #### Files
 - [`off-to-the-stars/off-to-the-stars.css`](./off-to-the-stars/off-to-the-stars.css) — drop-in Agy Powertools theme CSS
 
-#### How to Install (Agy Powertools)
+#### How to Install (AGY Powertools)
 
 1. Open **Antigravity → Powertools → Settings → General → Custom CSS**.
 2. Create a new theme named **`Off to the Stars`** (or edit your active theme CSS file).
