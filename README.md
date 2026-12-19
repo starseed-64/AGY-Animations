@@ -32,7 +32,6 @@ A 4-state pixel rocket & alien companion animation that sits above your composer
 
 #### Files
 - [`off-to-the-stars/off-to-the-stars.css`](./off-to-the-stars/off-to-the-stars.css) — drop-in Agy Powertools theme CSS
-- [`off-to-the-stars/preview.html`](./off-to-the-stars/preview.html) — standalone interactive preview (Idle / Typing / Flying / Landing + Slow-Mo)
 
 #### How to Install (Agy Powertools)
 
