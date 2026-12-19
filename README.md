@@ -59,8 +59,10 @@ A 4-state pixel rocket & alien companion animation that sits above your composer
      non-uniform 2-layer shooting stars & subtle screen particles behind menus
    - Landing: asymmetric gravity drop, hydraulic settle & slow-fading compact dust
    Original "Pixel Mascots" theme & sprites by @FantasticSkyBaby (Agy Powertools).
-   Modified for "Off to the Stars": removed left mascot, added 4-state lifecycle
-   (idle/typing/flying/gravity-landing), orb, shooting stars, particles & dust.
+   Modified for "Off to the Stars" by @starseed-64
+   (https://github.com/starseed-64/AGY-Animations):
+   removed left mascot, added 4-state lifecycle (idle/typing/flying/gravity-landing),
+   orb, shooting stars, particles & dust.
    ========================================================================== */
 
 /* Keep composer card above the sky backdrop and allow mascots/dust above top rim */
