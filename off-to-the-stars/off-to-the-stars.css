@@ -257,6 +257,16 @@ div:has(> .surface-composer-card) > :first-child::after {
   background-image:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='5' y='1' width='6' height='1' fill='%23A7F3D0'/%3E%3Crect x='3' y='2' width='10' height='1' fill='%236EE7B7'/%3E%3Crect x='2' y='3' width='12' height='2' fill='%2334D399'/%3E%3Crect x='4' y='2' width='2' height='1' fill='%23ECFDF5'/%3E%3Crect x='3' y='3' width='1' height='1' fill='%23ECFDF5'/%3E%3Crect x='1' y='5' width='14' height='3' fill='%2334D399'/%3E%3Crect x='1' y='8' width='14' height='3' fill='%2310A37F'/%3E%3Crect x='1' y='11' width='14' height='2' fill='%23059669'/%3E%3Crect x='3' y='5' width='3' height='4' fill='%23FFFFFF'/%3E%3Crect x='4' y='6' width='2' height='2' fill='%230F172A'/%3E%3Crect x='9' y='5' width='3' height='4' fill='%23FFFFFF'/%3E%3Crect x='10' y='6' width='2' height='2' fill='%230F172A'/%3E%3Crect x='1' y='13' width='3' height='1' fill='%23047857'/%3E%3Crect x='6' y='13' width='4' height='1' fill='%23047857'/%3E%3Crect x='12' y='13' width='3' height='1' fill='%23047857'/%3E%3Crect x='1' y='14' width='2' height='1' fill='%23047857'/%3E%3Crect x='7' y='14' width='2' height='1' fill='%23047857'/%3E%3Crect x='13' y='14' width='2' height='1' fill='%23047857'/%3E%3C/svg%3E");
   filter: drop-shadow(0 0 6px rgba(52, 211, 153, 0.28));
+  /* Smooth float-down from exact live flying spot on task end; 0px delta from typing! */
+  translate: 0px 0px;
+  scale: 1 1;
+  rotate: 0deg;
+  transition:
+    right 0.42s cubic-bezier(0.25, 0.85, 0.35, 1),
+    translate 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+    scale 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+    rotate 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.85s ease;
   /* Alien stays calmly grounded until full takeoff (zero jump when clearing text) */
   animation:
     op-alien-idle-pos 3.9s ease-in-out infinite,
@@ -472,11 +482,24 @@ div:has(> .surface-composer-card) > :first-child::after {
   }
 }
 
+/* Smooth slipstream suction launch: gently tugged inward toward the rocket's wake,
+   swept upward by thrust power, then softly cushioned beside the booster */
 @keyframes op-alien-launch {
-  0%   { translate: 0px 0px; scale: 1 1; rotate: 0deg; animation-timing-function: cubic-bezier(0.2, 0.85, 0.3, 1); }
-  22%  { translate: 2px 1.2px; scale: 0.94 0.91; rotate: -5deg; animation-timing-function: cubic-bezier(0.16, 0.92, 0.28, 1); }
-  72%  { translate: 15px -26px; scale: 0.82 0.86; rotate: 4deg; }
-  100% { translate: 13px -23px; scale: 0.84 0.88; rotate: -1.5deg; }
+  0% {
+    translate: 0px 0px; scale: 1 1; rotate: 0deg;
+    animation-timing-function: cubic-bezier(0.42, 0, 0.85, 0.4);
+  }
+  22% {
+    translate: 6px 1.4px; scale: 0.94 0.92; rotate: 5deg;
+    animation-timing-function: cubic-bezier(0.32, 0.04, 0.25, 1);
+  }
+  65% {
+    translate: 15px -26px; scale: 0.81 0.9; rotate: 3.2deg;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  100% {
+    translate: 13px -23px; scale: 0.84 0.88; rotate: -1.5deg;
+  }
 }
 
 @keyframes op-alien-wander-pos {
@@ -657,10 +680,10 @@ div:has(> .surface-composer-card [data-testid="input-cancel-button"]) > :first-c
 div:has(> .surface-composer-card [data-testid="input-cancel-button"]) > :first-child::after {
   right: 50px;
   animation:
-    op-alien-launch 0.58s linear 0.08s 1 forwards,
-    op-alien-wander-pos 5.3s ease-in-out 0.66s infinite,
-    op-alien-wander-rot 3.17s ease-in-out 0.66s infinite,
-    op-alien-wander-scale 1.73s ease-in-out 0.66s infinite,
+    op-alien-launch 0.95s linear 0.12s 1 forwards,
+    op-alien-wander-pos 5.3s ease-in-out 1.07s infinite,
+    op-alien-wander-rot 3.17s ease-in-out 1.07s infinite,
+    op-alien-wander-scale 1.73s ease-in-out 1.07s infinite,
     op-alien-glow 2.1s ease-in-out infinite;
 }
 
