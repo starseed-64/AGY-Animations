@@ -4,7 +4,7 @@ A collection of pure-CSS UI animations and custom themes for **Google Antigravit
 
 ## Required Addon
 
-- **Agy Powertools (`agy-powertools`)** — Antigravity plugin that provides persistent, hot-reloaded Custom CSS themes stored outside the plugin install folder so updates never overwrite your animations.
+- **[Agy Powertools](https://github.com/WhiteBr1ck/agy-powertools) (`agy-powertools`)** by [@WhiteBr1ck](https://github.com/WhiteBr1ck) — Antigravity plugin that provides persistent, hot-reloaded Custom CSS themes stored outside the plugin install folder so updates never overwrite your animations.
   - Install **Agy Powertools** inside Antigravity via the **Plugins Manager / Agent Marketplace**, then open **Powertools → Settings → General → Custom CSS**.
 
 ## Animations
@@ -20,11 +20,11 @@ A 4-state pixel rocket & alien companion animation that sits above your composer
 - **Flying** — locked nose pivot with tiny organic hover, flickering ion plasma plume, slightly smaller alien hugging the booster, neon blue → violet → magenta glowing orb, fast non-uniform 2-layer shooting stars, and subtle whole-screen drifting particles behind menus (fading out cleanly before the left sidebar).
 - **Landing** — asymmetric gravity drop with a brief throttle-cut float, firm planted settle (zero bounce), and compact rim-aligned dust clouds that fade slowly away in place.
 
-*(Adapted from the original **Pixel Mascots** theme by **@FantasticSkyBaby** in Agy Powertools — see [Credits](#credits) below.)*
+*(Adapted from the original **Pixel Mascots** theme by [@FantasticSkyBaby](https://github.com/FantasticSkyBaby) in [Agy Powertools](https://github.com/WhiteBr1ck/agy-powertools) — see [Credits](#credits) below.)*
 
 #### Credits
 
-- **Original concept & pixel mascot sprites:** **@FantasticSkyBaby** (built-in **Pixel Mascots** preset in Agy Powertools, featuring Claude, Codex, and Gemini pixel mascots with idle bobbing and thinking bounce animations).
+- **Original concept & pixel mascot sprites:** [@FantasticSkyBaby](https://github.com/FantasticSkyBaby) (built-in **Pixel Mascots** preset in [Agy Powertools](https://github.com/WhiteBr1ck/agy-powertools) by [@WhiteBr1ck](https://github.com/WhiteBr1ck), featuring Claude, Codex, and Gemini pixel mascots with idle bobbing and thinking bounce animations).
 - **Modifications in _Off to the Stars_:**
   - Removed the left mascot (Claude) to focus on the Gemini rocket and Codex alien duo.
   - Added a 4-state animation lifecycle: **Idle → Typing (lift + slow RCS rightward adjustment) → Flying → Asymmetric gravity landing**.
