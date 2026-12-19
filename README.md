@@ -285,14 +285,14 @@ div:has(> .surface-composer-card) > :first-child::before {
     30px 15px,
     30px 15px;
   filter: drop-shadow(0 0 8px rgba(92, 198, 252, 0.28));
-  /* On task done or clearing text: silky zero-jump landing + compact slow-fade dust -> idle */
+  /* On task done: F2 Gravity Drop & Hydraulic Settle from full-flight (-42px) + exact impact dust -> idle */
   animation:
-    op-rocket-land-pos 0.95s linear 1 forwards,
-    op-rocket-land-scale 0.95s linear 1 forwards,
+    op-rocket-land-pos 1.15s linear 1 forwards,
+    op-rocket-land-scale 1.15s linear 1 forwards,
     op-rocket-land-glow 1.15s ease-out 1 forwards,
-    op-rocket-dust-fade 2.1s ease-out 1 forwards,
-    op-rocket-idle-pos 3.4s ease-in-out 0.95s infinite,
-    op-rocket-idle-rot 4.8s ease-in-out 0.95s infinite;
+    op-rocket-dust-fade 2.1s linear 1 forwards,
+    op-rocket-idle-pos 3.4s ease-in-out 1.15s infinite,
+    op-rocket-idle-rot 4.8s ease-in-out 1.15s infinite;
 }
 
 div:has(> .surface-composer-card) > :first-child::after {
@@ -316,34 +316,36 @@ div:has(> .surface-composer-card) > :first-child::after {
     scale 0.95s cubic-bezier(0.22, 1, 0.36, 1),
     rotate 0.95s cubic-bezier(0.22, 1, 0.36, 1),
     filter 0.85s ease;
-  /* Alien stays calmly grounded until full takeoff (zero jump when clearing text) */
+  /* F2 alien follow: watches a beat, then glides smoothly down on a clean curved arc */
   animation:
-    op-alien-idle-pos 3.9s ease-in-out infinite,
-    op-alien-idle-rot 5.1s ease-in-out infinite;
+    op-alien-land-pos 1.2s linear 1 forwards,
+    op-alien-land-scale 1.2s linear 1 forwards,
+    op-alien-idle-pos 3.9s ease-in-out 1.2s infinite,
+    op-alien-idle-rot 5.1s ease-in-out 1.2s infinite;
 }
 
 /* ==========================================================================
    LANDING ANIMATIONS — NO BOUNCE, COMPACT FLAT DUST FADING SLOWLY IN PLACE
    ========================================================================== */
-/* Asymmetric real-world landing: brief throttle-cut float -> gravity drop ->
-   firm planted touchdown -> slow hydraulic shock-absorber settle (never reversed lift-off!) */
+/* F2: Gravity Drop & Hydraulic Settle starting from exact full-flight altitude (-42px)
+   Hits rim at 56% of 1.15s = 644ms (exact moment dust pops at 31% of 2.1s = 651ms!) */
 @keyframes op-rocket-land-pos {
   0% {
-    translate: 0px -21px;
+    translate: 0px -42px;
     animation-timing-function: ease-out;
   }
-  /* Brief hover beat as engines cut */
+  /* Brief throttle-cut poise at full-flight height */
   18% {
-    translate: 0px -22px;
+    translate: 0px -43px;
     animation-timing-function: cubic-bezier(0.55, 0.04, 0.9, 0.45);
   }
-  /* Gravity-accelerated drop straight onto the rim */
+  /* Gravity-accelerated drop straight onto rim */
   56% {
-    translate: 0px 1px;
+    translate: 0px 1.2px;
     animation-timing-function: cubic-bezier(0.22, 0.85, 0.36, 1);
   }
-  /* Slow damped hydraulic settle (zero bounce!) */
-  78% {
+  /* Slow damped hydraulic settle (zero bounce) */
+  80% {
     translate: 0px -0.4px;
     animation-timing-function: ease-out;
   }
@@ -353,17 +355,17 @@ div:has(> .surface-composer-card) > :first-child::after {
 }
 
 @keyframes op-rocket-land-scale {
-  0%   { scale: 0.985 1.015; rotate: 0deg; animation-timing-function: ease-out; }
-  18%  { scale: 1 1; rotate: 1.1deg; animation-timing-function: cubic-bezier(0.55, 0.04, 0.9, 0.45); }
+  0%   { scale: 0.945 1.065; rotate: 0deg; animation-timing-function: ease-out; }
+  18%  { scale: 1 1; rotate: 1.2deg; animation-timing-function: cubic-bezier(0.55, 0.04, 0.9, 0.45); }
   56%  { scale: 1.1 0.9; rotate: -0.4deg; animation-timing-function: cubic-bezier(0.22, 0.85, 0.36, 1); }
-  78%  { scale: 0.99 1.01; rotate: 0.2deg; animation-timing-function: ease-out; }
+  80%  { scale: 0.99 1.01; rotate: 0.15deg; animation-timing-function: ease-out; }
   100% { scale: 1 1; rotate: 0deg; }
 }
 
 @keyframes op-rocket-land-glow {
-  0%   { filter: drop-shadow(0 6px 10px rgba(78, 104, 246, 0.52)); }
-  20%  { filter: drop-shadow(0 3px 6px rgba(92, 198, 252, 0.38)); }
-  56%  { filter: drop-shadow(0 4px 14px rgba(226, 232, 240, 0.48)); }
+  0%   { filter: drop-shadow(0 12px 14px rgba(56, 189, 248, 0.58)); }
+  20%  { filter: drop-shadow(0 4px 8px rgba(92, 198, 252, 0.38)); }
+  56%  { filter: drop-shadow(0 4px 14px rgba(226, 232, 240, 0.5)); }
   100% { filter: drop-shadow(0 0 8px rgba(92, 198, 252, 0.28)); }
 }
 
@@ -379,8 +381,8 @@ div:has(> .surface-composer-card) > :first-child::after {
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 10'%3E%3C/svg%3E"),
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 10'%3E%3C/svg%3E");
   }
-  /* Keep dust hidden until gravity drop hits rim at 56% of 0.95s = ~530ms */
-  23% {
+  /* Keep dust completely hidden until exact ship impact (56% of 1.15s = 644ms -> 30.6% of 2.1s) */
+  30% {
     background-position: center 0px, center 52px, 52px 35px, 94px 35px;
     background-size:     52px 56px,  18px 18px,  30px 15px, 30px 15px;
     background-image:
@@ -389,8 +391,8 @@ div:has(> .surface-composer-card) > :first-child::after {
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 10'%3E%3C/svg%3E"),
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 10'%3E%3C/svg%3E");
   }
-  /* Touchdown: clouds appear compact & crisp directly at rim y: 35px */
-  26% {
+  /* Exact impact frame: clouds pop compact & crisp right on rim y: 35px */
+  32% {
     background-position: center 0px, center 52px, 50px 35px, 96px 35px;
     background-size:     52px 56px,  14px 12px,  30px 15px, 30px 15px;
     background-image:
@@ -441,16 +443,18 @@ div:has(> .surface-composer-card) > :first-child::after {
   }
 }
 
-/* Alien glides softly down from ready spot with zero sideways/size jump */
+/* F2 alien landing: watches a beat, then follows smoothly on a clean curved arc */
 @keyframes op-alien-land-pos {
-  0%   { translate: 1px -18px; rotate: -1.5deg; }
-  65%  { translate: 0px 0.4px; rotate: 0.3deg; }
-  100% { translate: 0px 0px; rotate: 0deg; }
+  0%   { translate: 13px -23px; rotate: -1.5deg; animation-timing-function: ease-out; }
+  24%  { translate: 11px -22px; rotate: 2deg; animation-timing-function: cubic-bezier(0.32, 0.04, 0.25, 1); }
+  72%  { translate: 1px 0.8px;  rotate: -4deg; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  100% { translate: 0px 0px;    rotate: 0deg; }
 }
 
 @keyframes op-alien-land-scale {
-  0%   { scale: 0.97 1.03; }
-  65%  { scale: 1.03 0.97; }
+  0%   { scale: 0.84 0.88; animation-timing-function: ease-out; }
+  24%  { scale: 0.86 0.9;  animation-timing-function: cubic-bezier(0.32, 0.04, 0.25, 1); }
+  72%  { scale: 1.04 0.96; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
   100% { scale: 1 1; }
 }
 
