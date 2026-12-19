@@ -5,7 +5,9 @@
    - Flying: locked nose pivot, booster-hugging alien, neon blue-violet-magenta orb,
      non-uniform 2-layer shooting stars & subtle screen particles behind menus
    - Landing: asymmetric gravity drop, hydraulic settle & slow-fading compact dust
-   Original pixel sprites by @FantasticSkyBaby
+   Original "Pixel Mascots" theme & sprites by @FantasticSkyBaby (Agy Powertools).
+   Modified for "Off to the Stars": removed left mascot, added 4-state lifecycle
+   (idle/typing/flying/gravity-landing), orb, shooting stars, particles & dust.
    ========================================================================== */
 
 /* Keep composer card above the sky backdrop and allow mascots/dust above top rim */

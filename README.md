@@ -15,7 +15,15 @@ A 4-state pixel rocket & alien companion animation that sits above your composer
 - **Flying** — locked nose pivot with tiny organic hover, flickering ion plasma plume, slightly smaller alien hugging the booster, neon blue → violet → magenta glowing orb, fast non-uniform 2-layer shooting stars, and subtle whole-screen drifting particles behind menus (fading out cleanly before the left sidebar).
 - **Landing** — asymmetric gravity drop with a brief throttle-cut float, firm planted settle (zero bounce), and compact rim-aligned dust clouds that fade slowly away in place.
 
-*(Original pixel mascot sprites by @FantasticSkyBaby.)*
+*(Adapted from the original **Pixel Mascots** theme by **@FantasticSkyBaby** in Agy Powertools — see [Credits](#credits) below.)*
+
+#### Credits
+
+- **Original concept & pixel mascot sprites:** **@FantasticSkyBaby** (built-in **Pixel Mascots** preset in Agy Powertools, featuring Claude, Codex, and Gemini pixel mascots with idle bobbing and thinking bounce animations).
+- **Modifications in _Off to the Stars_:**
+  - Removed the left mascot (Claude) to focus on the Gemini rocket and Codex alien duo.
+  - Added a 4-state animation lifecycle: **Idle → Typing (lift + slow RCS rightward adjustment) → Flying → Asymmetric gravity landing**.
+  - Added a locked rocket nose pivot, flickering ion plasma plume, smaller booster-hugging alien wander, neon blue → violet → magenta glowing orb, 2-layer coprime shooting stars, subtle whole-screen drifting particles behind menus (fading out before the left sidebar), compact rim-aligned slow-fading landing dust, and automatic queued-message stack positioning.
 
 #### Files
 - [`off-to-the-stars/off-to-the-stars.css`](./off-to-the-stars/off-to-the-stars.css) — drop-in Agy Powertools theme CSS
@@ -46,7 +54,9 @@ A 4-state pixel rocket & alien companion animation that sits above your composer
    - Flying: locked nose pivot, booster-hugging alien, neon blue-violet-magenta orb,
      non-uniform 2-layer shooting stars & subtle screen particles behind menus
    - Landing: asymmetric gravity drop, hydraulic settle & slow-fading compact dust
-   Original pixel sprites by @FantasticSkyBaby
+   Original "Pixel Mascots" theme & sprites by @FantasticSkyBaby (Agy Powertools).
+   Modified for "Off to the Stars": removed left mascot, added 4-state lifecycle
+   (idle/typing/flying/gravity-landing), orb, shooting stars, particles & dust.
    ========================================================================== */
 
 /* Keep composer card above the sky backdrop and allow mascots/dust above top rim */
