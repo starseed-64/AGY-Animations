@@ -24,7 +24,7 @@ A 4-state pixel rocket & alien companion animation that sits above your composer
 
 #### Credits
 
-- **Original concept & pixel mascot sprites:** [@FantasticSkyBaby](https://github.com/FantasticSkyBaby) (built-in **Pixel Mascots** preset in [Agy Powertools](https://github.com/WhiteBr1ck/agy-powertools) by [@WhiteBr1ck](https://github.com/WhiteBr1ck), featuring Claude, Codex, and Gemini pixel mascots with idle bobbing and thinking bounce animations).
+- **Original concept & pixel mascot sprites:** [@FantasticSkyBaby](https://github.com/FantasticSkyBaby) (built-in **Pixel Mascots** preset in [Agy Powertools](https://github.com/WhiteBr1ck/agy-powertools) by [@WhiteBr1ck](https://github.com/WhiteBr1ck)).
 - **Modifications in _Off to the Stars_:**
   - Removed the left mascot (Claude) to focus on the Gemini rocket and Codex alien duo.
   - Added a 4-state animation lifecycle: **Idle → Typing (lift + slow RCS rightward adjustment) → Flying → Asymmetric gravity landing**.
