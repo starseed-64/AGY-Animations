@@ -1,6 +1,6 @@
 # AGY-Animations
 
-A collection of pure-CSS UI animations and custom themes for **Google Antigravity** powered by the **Agy Powertools** addon. Zero runtime scripts — drop in a CSS file and it hot-reloads within ~4 seconds.
+A collection of pure-CSS UI animations and custom themes for **Google Antigravity** powered by the **AGY Powertools** addon. Zero runtime scripts — drop in a CSS file and it hot-reloads within ~4 seconds.
 
 ## Required Addon
 
@@ -20,18 +20,18 @@ A 4-state pixel rocket & alien companion animation that sits above your composer
 - **Flying** — locked nose pivot with tiny organic hover, flickering ion plasma plume, slightly smaller alien hugging the booster, neon blue → violet → magenta glowing orb, fast non-uniform 2-layer shooting stars, and subtle whole-screen drifting particles behind menus (fading out cleanly before the left sidebar).
 - **Landing** — asymmetric gravity drop with a brief throttle-cut float, firm planted settle (zero bounce), and compact rim-aligned dust clouds that fade slowly away in place.
 
-*(Adapted from the original **Pixel Mascots** theme by [@FantasticSkyBaby](https://github.com/FantasticSkyBaby) in [Agy Powertools](https://github.com/WhiteBr1ck/agy-powertools) — see [Credits](#credits) below.)*
+*(Adapted from the original **Pixel Mascots** theme by [@FantasticSkyBaby](https://github.com/FantasticSkyBaby) in [AGY Powertools](https://github.com/WhiteBr1ck/agy-powertools) — see [Credits](#credits) below.)*
 
 #### Credits
 
-- **Original concept & pixel mascot sprites:** [@FantasticSkyBaby](https://github.com/FantasticSkyBaby) (built-in **Pixel Mascots** preset in [Agy Powertools](https://github.com/WhiteBr1ck/agy-powertools) by [@WhiteBr1ck](https://github.com/WhiteBr1ck)).
+- **Original concept & pixel mascot sprites:** [@FantasticSkyBaby](https://github.com/FantasticSkyBaby) (built-in **Pixel Mascots** preset in [AGY Powertools](https://github.com/WhiteBr1ck/agy-powertools) by [@WhiteBr1ck](https://github.com/WhiteBr1ck)).
 - **Modifications in _Off to the Stars_:**
   - Removed the left mascot (Claude) to focus on the Gemini rocket and Codex alien duo.
   - Added a 4-state animation lifecycle: **Idle → Typing (lift + slow RCS rightward adjustment) → Flying → Asymmetric gravity landing**.
   - Added a locked rocket nose pivot, flickering ion plasma plume, smaller booster-hugging alien wander, neon blue → violet → magenta glowing orb, 2-layer coprime shooting stars, subtle whole-screen drifting particles behind menus (fading out before the left sidebar), compact rim-aligned slow-fading landing dust, and automatic queued-message stack positioning.
 
 #### Files
-- [`off-to-the-stars/off-to-the-stars.css`](./off-to-the-stars/off-to-the-stars.css) — drop-in Agy Powertools theme CSS
+- [`off-to-the-stars/off-to-the-stars.css`](./off-to-the-stars/off-to-the-stars.css) — drop-in AGY Powertools theme CSS
 
 #### How to Install (AGY Powertools)
 
@@ -53,16 +53,18 @@ A 4-state pixel rocket & alien companion animation that sits above your composer
 ```css
 /* ==========================================================================
    Off to the Stars — Antigravity composer pixel mascot animation
-   - Idle: calm grounded rocket & alien beside the composer rim
-   - Typing: straight lift -> slow expressive RCS slide right (alien stays static)
-   - Flying: locked nose pivot, booster-hugging alien, neon blue-violet-magenta orb,
-     non-uniform 2-layer shooting stars & subtle screen particles behind menus
-   - Landing: asymmetric gravity drop, hydraulic settle & slow-fading compact dust
-   Original "Pixel Mascots" theme & sprites by @FantasticSkyBaby (Agy Powertools).
-   Modified for "Off to the Stars" by @starseed-64
-   (https://github.com/starseed-64/AGY-Animations):
-   removed left mascot, added 4-state lifecycle (idle/typing/flying/gravity-landing),
-   orb, shooting stars, particles & dust.
+
+   States:
+   - Idle:    grounded rocket & alien beside the composer rim
+   - Typing:  rocket lifts and drifts right; alien stays put
+   - Flying:  rocket hovers with shooting stars, glow & particles
+   - Landing: smooth gravity drop with fading dust
+
+   Credits:
+   - Original "Pixel Mascots" theme & sprites: @FantasticSkyBaby
+   - Requires AGY Powertools: @WhiteBr1ck (https://github.com/WhiteBr1ck/agy-powertools)
+   - "Off to the Stars" modifications: @starseed-64
+     (https://github.com/starseed-64/AGY-Animations)
    ========================================================================== */
 
 /* Keep composer card above the sky backdrop and allow mascots/dust above top rim */
@@ -246,9 +248,11 @@ div:has(> .surface-composer-card) > :first-child {
 
 /* --------------------------------------------------------------------------
    Shared sprite setup
+
    Attached to `div:has(> .surface-composer-card) > :first-child` so whenever
    messages are queued above the composer card, the rocket & alien automatically
    ride cleanly on top of the very top queued message!
+
    ::before = Rocket (Gemini) + Ion plume + Compact flat landing dust clouds
    ::after  = Alien (Codex ghost — shrinks & hugs booster on launch)
    -------------------------------------------------------------------------- */
@@ -488,6 +492,7 @@ div:has(> .surface-composer-card) > :first-child::after {
 
 /* ==========================================================================
    ACTIVE / THINKING — 6A Soft Ion Drift
+
    - Rocket top nose pivot locked rock-solid (transform-origin: center 4px)
    - Tiny L/R movement & whisper-subtle gimbal tilt (±0.5deg max)
    - Alien shrinks to ~68% and hovers tightly near the booster with random wander

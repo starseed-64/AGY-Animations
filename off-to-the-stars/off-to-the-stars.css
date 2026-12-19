@@ -1,15 +1,17 @@
 /* ==========================================================================
    Off to the Stars — Antigravity composer pixel mascot animation
-   - Idle: calm grounded rocket & alien beside the composer rim
-   - Typing: straight lift -> slow expressive RCS slide right (alien stays static)
-   - Flying: locked nose pivot, booster-hugging alien, neon blue-violet-magenta orb,
-     non-uniform 2-layer shooting stars & subtle screen particles behind menus
-   - Landing: asymmetric gravity drop, hydraulic settle & slow-fading compact dust
-   Original "Pixel Mascots" theme & sprites by @FantasticSkyBaby (Agy Powertools).
-   Modified for "Off to the Stars" by @starseed-64
-   (https://github.com/starseed-64/AGY-Animations):
-   removed left mascot, added 4-state lifecycle (idle/typing/flying/gravity-landing),
-   orb, shooting stars, particles & dust.
+
+   States:
+   - Idle:    grounded rocket & alien beside the composer rim
+   - Typing:  rocket lifts and drifts right; alien stays put
+   - Flying:  rocket hovers with shooting stars, glow & particles
+   - Landing: smooth gravity drop with fading dust
+
+   Credits:
+   - Original "Pixel Mascots" theme & sprites: @FantasticSkyBaby
+   - Requires AGY Powertools: @WhiteBr1ck (https://github.com/WhiteBr1ck/agy-powertools)
+   - "Off to the Stars" modifications: @starseed-64
+     (https://github.com/starseed-64/AGY-Animations)
    ========================================================================== */
 
 /* Keep composer card above the sky backdrop and allow mascots/dust above top rim */
@@ -193,9 +195,11 @@ div:has(> .surface-composer-card) > :first-child {
 
 /* --------------------------------------------------------------------------
    Shared sprite setup
+
    Attached to `div:has(> .surface-composer-card) > :first-child` so whenever
    messages are queued above the composer card, the rocket & alien automatically
    ride cleanly on top of the very top queued message!
+
    ::before = Rocket (Gemini) + Ion plume + Compact flat landing dust clouds
    ::after  = Alien (Codex ghost — shrinks & hugs booster on launch)
    -------------------------------------------------------------------------- */
@@ -435,6 +439,7 @@ div:has(> .surface-composer-card) > :first-child::after {
 
 /* ==========================================================================
    ACTIVE / THINKING — 6A Soft Ion Drift
+
    - Rocket top nose pivot locked rock-solid (transform-origin: center 4px)
    - Tiny L/R movement & whisper-subtle gimbal tilt (±0.5deg max)
    - Alien shrinks to ~68% and hovers tightly near the booster with random wander
