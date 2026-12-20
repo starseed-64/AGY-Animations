@@ -1,11 +1,14 @@
 # AGY-Animations
 
-A collection of pure-CSS UI animations and custom themes for **Google Antigravity** powered by the **AGY Powertools** addon. Zero runtime scripts — drop in a CSS file and it hot-reloads within ~4 seconds.
+Pure-CSS composer animations for **Google Antigravity** (4 states: Idle, Typing, Active, Landing; zero JS; respects `prefers-reduced-motion`).
 
-## Required Addon
+## How to Install
 
-- **[AGY Powertools](https://github.com/WhiteBr1ck/agy-powertools) (`agy-powertools`)** by [@WhiteBr1ck](https://github.com/WhiteBr1ck) — Antigravity plugin that provides persistent, hot-reloaded Custom CSS themes stored outside the plugin install folder so updates never overwrite your animations.
-  - Install **AGY Powertools** inside Antigravity via the **Plugins Manager / Agent Marketplace**, then open **Powertools → Settings → General → Custom CSS**.
+1. Install **[AGY Powertools](https://github.com/WhiteBr1ck/agy-powertools)** by [@WhiteBr1ck](https://github.com/WhiteBr1ck) via **Plugins Manager / Agent Marketplace**.
+2. Open **Powertools → Settings → General → Custom CSS**, create a new theme, and paste any CSS below — or drop the `.css` file into:
+   - **macOS / Linux:** `~/.gemini/antigravity/plugin_data/agy-powertools/themes/`
+   - **Windows:** `%USERPROFILE%\.gemini\antigravity\plugin_data\agy-powertools\themes\`
+3. Save — it hot-reloads automatically in ~4 seconds.
 
 ## Animations
 
@@ -21,42 +24,14 @@ A collection of pure-CSS UI animations and custom themes for **Google Antigravit
 
 ![Off to the Stars preview](./off-to-the-stars/preview.gif)
 
-A 4-state pixel rocket & alien companion animation that sits above your composer box (and automatically rides on top of queued messages):
+Pixel rocket and alien companion that launch into starry flight above your composer and ride on top of queued messages.
 
-- **Idle** — calm grounded rocket and green alien beside the composer rim.
-- **Typing** — rocket lifts smoothly, then glides `+5px` right with a slow lateral RCS bank & counter-bank while the alien stays still watching.
-- **Flying** — locked nose pivot with tiny organic hover, flickering ion plasma plume, slightly smaller alien hugging the booster, neon blue → violet → magenta glowing orb, fast non-uniform 2-layer shooting stars, and subtle whole-screen drifting particles behind menus (fading out cleanly before the left sidebar).
-- **Landing** — asymmetric gravity drop with a brief throttle-cut float, firm planted settle (zero bounce), and compact rim-aligned dust clouds that fade slowly away in place.
+*(Adapted from **Pixel Mascots** by [@FantasticSkyBaby](https://github.com/FantasticSkyBaby) in [AGY Powertools](https://github.com/WhiteBr1ck/agy-powertools).)*
 
-*(Adapted from the original **Pixel Mascots** theme by [@FantasticSkyBaby](https://github.com/FantasticSkyBaby) in [AGY Powertools](https://github.com/WhiteBr1ck/agy-powertools) — see [Credits](#credits) below.)*
-
-#### Credits
-
-- **Original concept & pixel mascot sprites:** [@FantasticSkyBaby](https://github.com/FantasticSkyBaby) (built-in **Pixel Mascots** preset in [AGY Powertools](https://github.com/WhiteBr1ck/agy-powertools) by [@WhiteBr1ck](https://github.com/WhiteBr1ck)).
-- **Modifications in _Off to the Stars_:**
-  - Removed the left mascot (Claude) to focus on the Gemini rocket and Codex alien duo.
-  - Added a 4-state animation lifecycle: **Idle → Typing (lift + slow RCS rightward adjustment) → Flying → Asymmetric gravity landing**.
-  - Added a locked rocket nose pivot, flickering ion plasma plume, smaller booster-hugging alien wander, neon blue → violet → magenta glowing orb, 2-layer coprime shooting stars, subtle whole-screen drifting particles behind menus (fading out before the left sidebar), compact rim-aligned slow-fading landing dust, and automatic queued-message stack positioning.
-
-#### Files
-- [`off-to-the-stars/off-to-the-stars.css`](./off-to-the-stars/off-to-the-stars.css) — drop-in AGY Powertools theme CSS
-
-#### How to Install (AGY Powertools)
-
-1. Open **Antigravity → Powertools → Settings → General → Custom CSS**.
-2. Create a new theme named **`Off to the Stars`** (or edit your active theme CSS file).
-3. Copy the CSS below (or paste the contents of [`off-to-the-stars/off-to-the-stars.css`](./off-to-the-stars/off-to-the-stars.css)) and save — it hot-reloads automatically in ~4 seconds with no restart.
-
-**Direct file paths** (preserved across plugin updates):
-- **macOS / Linux:** `~/.gemini/antigravity/plugin_data/agy-powertools/themes/off-to-the-stars.css`
-- **Windows:** `%USERPROFILE%\.gemini\antigravity\plugin_data\agy-powertools\themes\off-to-the-stars.css`
-
-*(Respects `prefers-reduced-motion: reduce` automatically.)*
-
-#### Copy CSS
+File: [`off-to-the-stars/off-to-the-stars.css`](./off-to-the-stars/off-to-the-stars.css)
 
 <details>
-<summary>Click to expand full CSS (click the copy icon in the top-right of the code block)</summary>
+<summary>Copy CSS</summary>
 
 ```css
 /* ==========================================================================
@@ -847,32 +822,12 @@ body:has([data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running
 
 ![Abyssal Dive preview](./abyssal-dive/preview.gif)
 
-A calm bioluminescent deep-sea animation starring a strictly upright crystal jellyfish and coral pufferfish:
+Bioluminescent deep-sea jellyfish and coral pufferfish with slow-rising pixel air bubbles and a peaceful manta ray glide.
 
-- **Idle** — upright (`0°`) crystal jellyfish and pufferfish bobbing softly beside the composer rim.
-- **Typing** — jellyfish levitates gently upright (`0°`) exhaling tiny slow air bubbles while the pufferfish watches.
-- **Active** — calm upright bell pulse with two very slow-rising layers of pixel air bubbles and a peaceful manta ray glide.
-- **Landing** — cushioned upright float-down with gentle rising air bubbles on both sides (no cloud dust).
-
-#### Files
-- [`abyssal-dive/abyssal-dive.css`](./abyssal-dive/abyssal-dive.css) — drop-in AGY Powertools theme CSS
-
-#### How to Install (AGY Powertools)
-
-1. Open **Antigravity → Powertools → Settings → General → Custom CSS**.
-2. Create a new theme named **`Abyssal Dive`**.
-3. Copy the CSS below (or paste the contents of [`abyssal-dive/abyssal-dive.css`](./abyssal-dive/abyssal-dive.css)) and save — it hot-reloads automatically in ~4 seconds with no restart.
-
-**Direct file paths** (preserved across plugin updates):
-- **macOS / Linux:** `~/.gemini/antigravity/plugin_data/agy-powertools/themes/abyssal-dive.css`
-- **Windows:** `%USERPROFILE%\.gemini\antigravity\plugin_data\agy-powertools\themes\abyssal-dive.css`
-
-*(Respects `prefers-reduced-motion: reduce` automatically.)*
-
-#### Copy CSS
+File: [`abyssal-dive/abyssal-dive.css`](./abyssal-dive/abyssal-dive.css)
 
 <details>
-<summary>Click to expand full CSS (click the copy icon in the top-right of the code block)</summary>
+<summary>Copy CSS</summary>
 
 ```css
 /* ==========================================================================
@@ -1302,32 +1257,12 @@ body:has([data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running
 
 ![Lantern Spirits preview](./lantern-spirits/preview.gif)
 
-A cozy shrine-night animation featuring a glowing paper sky lantern and a fuzzy soot sprite:
+Cozy shrine-night paper sky lantern and soot sprite with distant floating lanterns, sakura petals, and a rising misty Torii gate.
 
-- **Idle** — warm breathing candle glow beside the soot sprite on the composer rim.
-- **Typing** — lantern lifts slightly into a calm float with a swaying crimson-gold tassel.
-- **Active** — peacefully levitates amid distant floating pixel lanterns, golden fireflies, delicate sakura petals, and a misty shrine Torii gate rising smoothly out of the ground.
-- **Landing** — straight vertical descent with subtle feather-light horizontal sway (no impact cloud) as the Torii gate sinks softly back into the ground.
-
-#### Files
-- [`lantern-spirits/lantern-spirits.css`](./lantern-spirits/lantern-spirits.css) — drop-in AGY Powertools theme CSS
-
-#### How to Install (AGY Powertools)
-
-1. Open **Antigravity → Powertools → Settings → General → Custom CSS**.
-2. Create a new theme named **`Lantern Spirits`**.
-3. Copy the CSS below (or paste the contents of [`lantern-spirits/lantern-spirits.css`](./lantern-spirits/lantern-spirits.css)) and save — it hot-reloads automatically in ~4 seconds with no restart.
-
-**Direct file paths** (preserved across plugin updates):
-- **macOS / Linux:** `~/.gemini/antigravity/plugin_data/agy-powertools/themes/lantern-spirits.css`
-- **Windows:** `%USERPROFILE%\.gemini\antigravity\plugin_data\agy-powertools\themes\lantern-spirits.css`
-
-*(Respects `prefers-reduced-motion: reduce` automatically.)*
-
-#### Copy CSS
+File: [`lantern-spirits/lantern-spirits.css`](./lantern-spirits/lantern-spirits.css)
 
 <details>
-<summary>Click to expand full CSS (click the copy icon in the top-right of the code block)</summary>
+<summary>Copy CSS</summary>
 
 ```css
 /* ==========================================================================
@@ -1710,32 +1645,12 @@ body:has([data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running
 
 ![Spellcaster preview](./spellcaster/preview.gif)
 
-A cozy pixel-witchcraft animation pairing a sentient wizard hat with a tiny black witch cat:
+Sentient wizard hat and floating black witch cat casting over a glowing arcane rune circle with spell-teleport sparkles.
 
-- **Idle** — wizard hat and blinking witch cat resting calmly beside the composer rim.
-- **Typing** — hat lifts softly over a faintly illuminated arcane rune circle on the rim.
-- **Active** — casts over pulsing golden-violet runes firing upward magic sparks while the witch cat floats in a calm figure-8 beside a bobbing potion flask.
-- **Landing** — shimmering violet, gold, and emerald spell sparkles with a soft magical phase pulse teleport the hat back to the rim (no impact clouds).
-
-#### Files
-- [`spellcaster/spellcaster.css`](./spellcaster/spellcaster.css) — drop-in AGY Powertools theme CSS
-
-#### How to Install (AGY Powertools)
-
-1. Open **Antigravity → Powertools → Settings → General → Custom CSS**.
-2. Create a new theme named **`Spellcaster`**.
-3. Copy the CSS below (or paste the contents of [`spellcaster/spellcaster.css`](./spellcaster/spellcaster.css)) and save — it hot-reloads automatically in ~4 seconds with no restart.
-
-**Direct file paths** (preserved across plugin updates):
-- **macOS / Linux:** `~/.gemini/antigravity/plugin_data/agy-powertools/themes/spellcaster.css`
-- **Windows:** `%USERPROFILE%\.gemini\antigravity\plugin_data\agy-powertools\themes\spellcaster.css`
-
-*(Respects `prefers-reduced-motion: reduce` automatically.)*
-
-#### Copy CSS
+File: [`spellcaster/spellcaster.css`](./spellcaster/spellcaster.css)
 
 <details>
-<summary>Click to expand full CSS (click the copy icon in the top-right of the code block)</summary>
+<summary>Copy CSS</summary>
 
 ```css
 /* ==========================================================================
@@ -2159,32 +2074,12 @@ body:has([data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running
 
 ![Cyber Drone preview](./cyber-drone/preview.gif)
 
-A retro synthwave hover-drone and mini holo-cube animation built around a pinned searchlight scanner:
+Retro synthwave hover-drone and holo cube patrolling with a pivoting searchlight beam, distant parallax stars, and a fading sunset.
 
-- **Idle** — hover-drone and holo cube parked softly on the right composer dock.
-- **Typing** — lifts smoothly and projects a narrow cyan searchlight beam rigidly pinned to the drone, pivoting subtly left and right.
-- **Active** — smooth horizontal patrol with a sleeker pivoting searchlight cone, distant horizontal parallax stars reacting subtly to the drone (no vertical rain), and a fading striped synthwave sunset.
-- **Landing** — beam and synthwave sun fade smoothly away as the drone touches down feather-soft with zero impact or shockwaves.
-
-#### Files
-- [`cyber-drone/cyber-drone.css`](./cyber-drone/cyber-drone.css) — drop-in AGY Powertools theme CSS
-
-#### How to Install (AGY Powertools)
-
-1. Open **Antigravity → Powertools → Settings → General → Custom CSS**.
-2. Create a new theme named **`Cyber Drone`**.
-3. Copy the CSS below (or paste the contents of [`cyber-drone/cyber-drone.css`](./cyber-drone/cyber-drone.css)) and save — it hot-reloads automatically in ~4 seconds with no restart.
-
-**Direct file paths** (preserved across plugin updates):
-- **macOS / Linux:** `~/.gemini/antigravity/plugin_data/agy-powertools/themes/cyber-drone.css`
-- **Windows:** `%USERPROFILE%\.gemini\antigravity\plugin_data\agy-powertools\themes\cyber-drone.css`
-
-*(Respects `prefers-reduced-motion: reduce` automatically.)*
-
-#### Copy CSS
+File: [`cyber-drone/cyber-drone.css`](./cyber-drone/cyber-drone.css)
 
 <details>
-<summary>Click to expand full CSS (click the copy icon in the top-right of the code block)</summary>
+<summary>Copy CSS</summary>
 
 ```css
 /* ==========================================================================
