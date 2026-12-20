@@ -1,0 +1,409 @@
+/* ==========================================================================
+   Spellcaster — Antigravity composer pixel mascot animation
+
+   States:
+   - Idle:    sentient wizard hat & black witch cat resting calmly on rim
+   - Typing:  hat lifts softly over a faintly illuminated rim rune circle
+   - Active:  casts over pulsing runes firing magic sparks; witch cat floats
+              in a calm figure-8 beside a bobbing emerald-violet potion flask
+   - Landing: shimmering violet/gold/emerald spell sparkles & soft phase glow
+              teleport the hat back to the rim (no impact clouds)
+
+   Requires AGY Powertools: https://github.com/WhiteBr1ck/agy-powertools
+   Repository: https://github.com/starseed-64/AGY-Animations
+   ========================================================================== */
+
+@property --sc-idle   { syntax: "<number>"; inherits: true; initial-value: 1; }
+@property --sc-typing { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --sc-active { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --sc-flight { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+@property --sc-x  { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --sc-y  { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --sc-r  { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --sc-sx { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --sc-sy { syntax: "<number>"; inherits: false; initial-value: 0; }
+
+/* Keep composer card & top queued message above backdrops with visible overflow */
+.surface-composer-card,
+div:has(> .surface-composer-card) > :first-child {
+  position: relative !important;
+  overflow: visible !important;
+  z-index: 2;
+}
+
+div:has(> .surface-composer-card) {
+  position: relative;
+  --sc-idle: 1;
+  --sc-typing: 0;
+  --sc-active: 0;
+  --sc-flight: 0;
+  transition:
+    --sc-idle 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    --sc-typing 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    --sc-active 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+    --sc-flight 1.5s ease-out;
+}
+
+/* --------------------------------------------------------------------------
+   ::before = Amethyst-gold glow orb + soft twinkling aura sparkles
+   ::after  = Glowing pixel Arcane Rune Circle flat on composer rim under hat
+   -------------------------------------------------------------------------- */
+div:has(> .surface-composer-card)::before {
+  content: "";
+  position: absolute;
+  right: -135px;
+  bottom: calc(100% - 22px);
+  width: 440px;
+  height: 274px;
+  z-index: 1;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse 46% 46% at 50% 50%, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.5) 45%, rgba(0, 0, 0, 0.12) 74%, transparent 100%);
+  mask-image: radial-gradient(ellipse 46% 46% at 50% 50%, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.5) 45%, rgba(0, 0, 0, 0.12) 74%, transparent 100%);
+  background-repeat: no-repeat;
+  background-image: radial-gradient(circle at 50% 62%, rgba(168, 85, 247, 0.24) 0%, rgba(124, 58, 237, 0.14) 28%, rgba(52, 211, 153, 0.06) 46%, transparent 64%);
+  opacity: 0.44;
+  transition: opacity 0.9s ease;
+}
+
+div:has(> .surface-composer-card)::after {
+  content: "";
+  position: absolute;
+  right: 26px;
+  bottom: calc(100% - 5px);
+  width: 80px;
+  height: 22px;
+  z-index: 7;
+  pointer-events: none;
+  image-rendering: pixelated;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 8' shape-rendering='crispEdges'%3E%3Crect x='4' y='2' width='20' height='4' fill='%237C3AED' opacity='0.48'/%3E%3Crect x='2' y='3' width='24' height='2' fill='%23A855F7' opacity='0.78'/%3E%3Crect x='5' y='1' width='18' height='1' fill='%23FDE047'/%3E%3Crect x='5' y='6' width='18' height='1' fill='%23FDE047'/%3E%3Crect x='8' y='3' width='2' height='2' fill='%2334D399'/%3E%3Crect x='13' y='2' width='2' height='4' fill='%23FEF08A'/%3E%3Crect x='18' y='3' width='2' height='2' fill='%2334D399'/%3E%3C/svg%3E");
+  opacity: 0;
+  transform: scale(0.75);
+  filter: drop-shadow(0 0 6px rgba(168, 85, 247, 0.55));
+  transition:
+    opacity 0.85s ease,
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.8s ease;
+}
+
+/* --------------------------------------------------------------------------
+   Whole-screen subtle arcane star motes & bobbing potion flask (Active only)
+   -------------------------------------------------------------------------- */
+body::before {
+  content: "";
+  position: fixed;
+  right: 214px;
+  bottom: 118px;
+  width: 28px;
+  height: 28px;
+  z-index: 9;
+  pointer-events: none;
+  image-rendering: pixelated;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='6' y='1' width='4' height='2' fill='%2392400E'/%3E%3Crect x='5' y='3' width='6' height='1' fill='%23E9D5FF'/%3E%3Crect x='6' y='4' width='4' height='2' fill='%23E9D5FF'/%3E%3Crect x='4' y='6' width='8' height='2' fill='%23E9D5FF'/%3E%3Crect x='3' y='8' width='10' height='5' fill='%23A855F7'/%3E%3Crect x='4' y='9' width='8' height='4' fill='%2334D399'/%3E%3Crect x='5' y='8' width='2' height='2' fill='%23ECFEFF' opacity='0.7'/%3E%3C/svg%3E");
+  animation: sc-potion-bob 3.8s ease-in-out infinite paused;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 10;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.05s ease;
+  image-rendering: pixelated;
+  -webkit-mask-image: linear-gradient(to right, transparent 0px, transparent 220px, rgba(0, 0, 0, 0.45) 290px, #000 380px, #000 100%);
+  mask-image: linear-gradient(to right, transparent 0px, transparent 220px, rgba(0, 0, 0, 0.45) 290px, #000 380px, #000 100%);
+  background-repeat: repeat;
+  background-size: 280px 244px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='244' viewBox='0 0 280 244'%3E%3Crect x='56' y='52' width='2' height='2' fill='%23FDE047' fill-opacity='0.42'/%3E%3Crect x='144' y='96' width='2' height='2' fill='%23E9D5FF' fill-opacity='0.38'/%3E%3Crect x='222' y='144' width='2' height='2' fill='%2334D399' fill-opacity='0.36'/%3E%3Crect x='98' y='192' width='2' height='2' fill='%23C084FC' fill-opacity='0.36'/%3E%3Crect x='248' y='44' width='1.8' height='1.8' fill='%23FACC15' fill-opacity='0.36'/%3E%3Crect x='176' y='212' width='1.8' height='1.8' fill='%23E9D5FF' fill-opacity='0.34'/%3E%3C/svg%3E");
+}
+
+body:has(.surface-composer-card [data-testid="input-cancel-button"], [data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"])::before {
+  opacity: 0.65;
+  animation-play-state: running;
+}
+
+body:has(.surface-composer-card [data-testid="input-cancel-button"], [data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"])::after {
+  opacity: 0.62;
+  animation: sc-aura-float 8.8s ease-in-out infinite;
+}
+
+@keyframes sc-potion-bob {
+  0%, 100% { transform: translateY(0px) rotate(-3deg); }
+  50%      { transform: translateY(-6px) rotate(3deg); }
+}
+
+@keyframes sc-aura-float {
+  0%, 100% { transform: translate3d(0, 8px, 0); filter: brightness(0.88); }
+  50%      { transform: translate3d(0, -8px, 0); filter: brightness(1.22); }
+}
+
+/* --------------------------------------------------------------------------
+   Shared sprite setup (rides cleanly on top of queued messages too)
+   ::before = Sentient Wizard Hat (52x56 center) + sparks + teleport sparkles
+   ::after  = Black Witch Cat (31x32) + independent shifting pupil layer
+   -------------------------------------------------------------------------- */
+div:has(> .surface-composer-card) > :first-child::before,
+div:has(> .surface-composer-card) > :first-child::after {
+  content: "";
+  position: absolute;
+  z-index: 8;
+  pointer-events: none;
+  image-rendering: pixelated;
+  backface-visibility: hidden;
+  background-repeat: no-repeat;
+}
+
+div:has(> .surface-composer-card) > :first-child::before {
+  /* Shimmering teleport sparkles ONLY show on Active -> Idle (--sc-flight: 1 -> 0) */
+  --sc-land-in: clamp(0, (0.99 - var(--sc-flight)) / 0.2, 1);
+  --sc-land-out: clamp(0, var(--sc-flight) / 0.72, 1);
+  --sc-land: calc(var(--sc-land-in) * var(--sc-land-out));
+  --sc-prog: calc(1 - var(--sc-flight));
+
+  right: 32px; /* 68px canvas centered at right: 66px => 52px hat sits at right: 40px */
+  bottom: calc(100% - 2px);
+  width: 68px;
+  height: 92px;
+  transform-origin: center bottom;
+  translate: 0px 0px;
+  transform:
+    translate3d(0px, calc(var(--sc-y) * 1px), 0)
+    rotate(calc(var(--sc-r) * 1deg))
+    scale(calc(1 + var(--sc-sx)), calc(1 + var(--sc-sy)));
+  background-image:
+    /* 1. Sentient Wizard Hat (16x16 crisp pixel art) */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='9' y='1' width='3' height='1' fill='%23A78BFA'/%3E%3Crect x='7' y='2' width='4' height='2' fill='%237C3AED'/%3E%3Crect x='6' y='4' width='4' height='2' fill='%236D28D9'/%3E%3Crect x='5' y='6' width='6' height='2' fill='%235B21B6'/%3E%3Crect x='6' y='4' width='2' height='3' fill='%23A78BFA' opacity='0.5'/%3E%3Crect x='4' y='8' width='8' height='2' fill='%236D28D9'/%3E%3Crect x='4' y='9' width='8' height='2' fill='%23F59E0B'/%3E%3Crect x='7' y='9' width='2' height='2' fill='%23FDE047'/%3E%3Crect x='1' y='11' width='14' height='1' fill='%237C3AED'/%3E%3Crect x='0' y='12' width='16' height='2' fill='%235B21B6'/%3E%3Crect x='2' y='12' width='12' height='1' fill='%23A78BFA'/%3E%3Crect x='4' y='13' width='8' height='2' fill='%231E1B4B'/%3E%3Crect x='5' y='14' width='2' height='1' fill='%23FDE047'/%3E%3Crect x='9' y='14' width='2' height='1' fill='%23FDE047'/%3E%3C/svg%3E"),
+    /* 2. Upward magic sparks above hat (Active) */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 14' shape-rendering='crispEdges'%3E%3Crect x='3' y='8' width='2' height='2' fill='%23FDE047'/%3E%3Crect x='9' y='3' width='2' height='2' fill='%23E9D5FF'/%3E%3Crect x='15' y='6' width='2' height='2' fill='%2334D399'/%3E%3Crect x='6' y='1' width='1' height='3' fill='%23FACC15'/%3E%3Crect x='5' y='2' width='3' height='1' fill='%23FACC15'/%3E%3C/svg%3E"),
+    /* 3. Teleport spell sparkles (ONLY visible during Active -> Idle) */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 24' shape-rendering='crispEdges'%3E%3Crect x='4' y='11' width='1' height='5' fill='%23FDE047'/%3E%3Crect x='2' y='13' width='5' height='1' fill='%23FDE047'/%3E%3Crect x='22' y='8' width='1' height='5' fill='%23E9D5FF'/%3E%3Crect x='20' y='10' width='5' height='1' fill='%23E9D5FF'/%3E%3Crect x='13' y='2' width='1' height='5' fill='%2334D399'/%3E%3Crect x='11' y='4' width='5' height='1' fill='%2334D399'/%3E%3Crect x='8' y='17' width='2' height='2' fill='%23C084FC'/%3E%3Crect x='18' y='16' width='2' height='2' fill='%23FACC15'/%3E%3Crect x='10' y='7' width='1.5' height='1.5' fill='%23FFFFFF'/%3E%3Crect x='17' y='12' width='1.5' height='1.5' fill='%2334D399'/%3E%3Crect x='14' y='19' width='2' height='2' fill='%23E9D5FF'/%3E%3C/svg%3E");
+  background-position:
+    center bottom,
+    center 14px,
+    center calc(30px + var(--sc-prog) * 6px);
+  background-size:
+    52px 56px,
+    0px 0px,
+    calc(68px * var(--sc-land)) calc(62px * var(--sc-land));
+  opacity: calc(1 - 0.36 * var(--sc-land));
+  filter: drop-shadow(0 0 calc(8px + 10px * var(--sc-land)) rgba(168, 85, 247, calc(0.34 + 0.56 * var(--sc-land))));
+  transition:
+    translate 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.8s ease,
+    background-size 0.5s ease-out;
+  animation: sc-hat-loop 3.6s ease-in-out infinite;
+}
+
+@keyframes sc-hat-loop {
+  0%, 100% {
+    --sc-y: 0;
+    --sc-r: calc(-2 * var(--sc-idle) - 3.5 * var(--sc-active));
+    --sc-sx: calc(0.02 * var(--sc-active));
+    --sc-sy: calc(-0.02 * var(--sc-active));
+  }
+  50% {
+    --sc-y: calc(-5 * var(--sc-active));
+    --sc-r: calc(1 * var(--sc-idle) + 3.5 * var(--sc-active));
+    --sc-sx: calc(-0.02 * var(--sc-active));
+    --sc-sy: calc(0.03 * var(--sc-active));
+  }
+}
+
+@keyframes sc-sparks-up {
+  0% {
+    background-position:
+      center bottom,
+      center 26px,
+      center calc(30px + var(--sc-prog) * 6px);
+  }
+  100% {
+    background-position:
+      center bottom,
+      center 0px,
+      center calc(30px + var(--sc-prog) * 6px);
+  }
+}
+
+/* Companion: Black Witch Cat + independent shifting pupils */
+div:has(> .surface-composer-card) > :first-child::after {
+  right: 112px;
+  bottom: calc(100% - 2px);
+  width: 31px;
+  height: 32px;
+  transform-origin: center bottom;
+  translate: 0px 0px;
+  transform:
+    translate3d(calc(var(--sc-x) * 1px), calc(var(--sc-y) * 1px), 0)
+    rotate(calc(var(--sc-r) * 1deg));
+  background-position: 0px 0px, center bottom;
+  background-size: 31px 32px, 31px 32px;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='4' y='6' width='1' height='2' fill='%230F172A'/%3E%3Crect x='10' y='6' width='1' height='2' fill='%230F172A'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='3' y='2' width='2' height='2' fill='%230F172A'/%3E%3Crect x='10' y='2' width='2' height='2' fill='%230F172A'/%3E%3Crect x='4' y='3' width='1' height='1' fill='%23F472B6'/%3E%3Crect x='10' y='3' width='1' height='1' fill='%23F472B6'/%3E%3Crect x='3' y='4' width='9' height='4' fill='%231E1B4B'/%3E%3Crect x='4' y='8' width='7' height='1' fill='%23FACC15'/%3E%3Crect x='7' y='8' width='1' height='1' fill='%2334D399'/%3E%3Crect x='3' y='9' width='9' height='5' fill='%230F172A'/%3E%3Crect x='12' y='11' width='2' height='2' fill='%231E1B4B'/%3E%3Crect x='13' y='9' width='2' height='2' fill='%23312E81'/%3E%3Crect x='4' y='5' width='2' height='3' fill='%23FEF9C3'/%3E%3Crect x='9' y='5' width='2' height='3' fill='%23FEF9C3'/%3E%3C/svg%3E");
+  filter: drop-shadow(0 5px 12px rgba(250, 204, 21, 0.5));
+  transition: translate 1.15s cubic-bezier(0.22, 1, 0.36, 1), filter 0.85s ease;
+  animation:
+    sc-cat-loop 4.6s ease-in-out infinite,
+    sc-eyes-idle 14s steps(1, end) infinite;
+}
+
+@keyframes sc-cat-loop {
+  0%, 100% { --sc-x: 0;                     --sc-y: 0;                     --sc-r: calc(-4 * var(--sc-active)); }
+  25%      { --sc-x: calc(8 * var(--sc-active));  --sc-y: calc(-5 * var(--sc-active)); --sc-r: calc(4 * var(--sc-active)); }
+  50%      { --sc-x: 0;                     --sc-y: calc(-2 * var(--sc-active)); --sc-r: calc(-3 * var(--sc-active)); }
+  75%      { --sc-x: calc(-8 * var(--sc-active)); --sc-y: calc(-6 * var(--sc-active)); --sc-r: calc(4 * var(--sc-active)); }
+}
+
+@keyframes sc-eyes-idle {
+  0%, 100% { background-position: 0px 0px, center bottom; }
+  22%      { background-position: -1.4px 0px, center bottom; }
+  27%      { background-position: 0px 0px, center bottom; }
+  52%      { background-position: 1.2px -1.2px, center bottom; }
+  58%      { background-position: 0px 0px, center bottom; }
+  74%      { background-position: -1.2px 1.2px, center bottom; }
+  79%      { background-position: 0px 0px, center bottom; }
+  90%      { background-position: 1.3px 0px, center bottom; }
+  94%      { background-position: 0px 0px, center bottom; }
+}
+
+@keyframes sc-eyes-typing {
+  0%, 100% { background-position: 1.5px -1.3px, center bottom; }
+  50%      { background-position: 1.7px -0.4px, center bottom; }
+}
+
+@keyframes sc-eyes-active {
+  0%, 100% { background-position: 0.8px -0.8px, center bottom; }
+  28%      { background-position: -1px -0.5px, center bottom; }
+  56%      { background-position: 1.2px 0.6px, center bottom; }
+  82%      { background-position: -0.4px -0.8px, center bottom; }
+}
+
+/* --------------------------------------------------------------------------
+   TYPING STATE — faint rune circle & subtle hat lift
+   -------------------------------------------------------------------------- */
+body:not(:has([data-testid="input-cancel-button"], [data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"])) div:has(> .surface-composer-card:first-child):has(textarea[placeholder]:not(:placeholder-shown), button[aria-label*="send" i]:not(:disabled), [data-testid*="send" i]:not(:disabled)) {
+  --sc-idle: 0;
+  --sc-typing: 1;
+  --sc-active: 0;
+  --sc-flight: 0;
+  transition:
+    --sc-idle 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    --sc-typing 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    --sc-active 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+    --sc-flight 0.3s ease-out;
+}
+
+body:not(:has([data-testid="input-cancel-button"], [data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"])) div:has(> .surface-composer-card:first-child):has(textarea[placeholder]:not(:placeholder-shown), button[aria-label*="send" i]:not(:disabled), [data-testid*="send" i]:not(:disabled))::before {
+  opacity: 0.68;
+}
+
+body:not(:has([data-testid="input-cancel-button"], [data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"])) div:has(> .surface-composer-card:first-child):has(textarea[placeholder]:not(:placeholder-shown), button[aria-label*="send" i]:not(:disabled), [data-testid*="send" i]:not(:disabled))::after {
+  opacity: 0.54;
+  transform: scale(0.92);
+}
+
+body:not(:has([data-testid="input-cancel-button"], [data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"])) div:has(> .surface-composer-card:first-child):has(textarea[placeholder]:not(:placeholder-shown), button[aria-label*="send" i]:not(:disabled), [data-testid*="send" i]:not(:disabled)) > :first-child::before {
+  translate: 0px -6px;
+  filter: drop-shadow(0 5px 12px rgba(168, 85, 247, 0.56));
+}
+
+body:not(:has([data-testid="input-cancel-button"], [data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"])) div:has(> .surface-composer-card:first-child):has(textarea[placeholder]:not(:placeholder-shown), button[aria-label*="send" i]:not(:disabled), [data-testid*="send" i]:not(:disabled)) > :first-child::after {
+  translate: 0px -2px;
+  animation:
+    sc-cat-loop 4.6s ease-in-out infinite,
+    sc-eyes-typing 3.2s steps(1, end) infinite;
+}
+
+/* --------------------------------------------------------------------------
+   ACTIVE STATE — rune casting & floating witch cat figure-8
+   -------------------------------------------------------------------------- */
+div:has(> .surface-composer-card):has([data-testid="input-cancel-button"]),
+body:has([data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"]) div:has(> .surface-composer-card) {
+  --sc-idle: 0;
+  --sc-typing: 0;
+  --sc-active: 1;
+  --sc-flight: 1;
+  transition:
+    --sc-idle 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    --sc-typing 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    --sc-active 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+    --sc-flight 0s;
+}
+
+div:has(> .surface-composer-card):has([data-testid="input-cancel-button"])::before,
+body:has([data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"]) div:has(> .surface-composer-card)::before {
+  opacity: 0.96;
+  background-image: radial-gradient(circle at 50% 66%, rgba(168, 85, 247, 0.36) 0%, rgba(250, 204, 21, 0.14) 28%, rgba(52, 211, 153, 0.08) 48%, transparent 68%);
+}
+
+div:has(> .surface-composer-card):has([data-testid="input-cancel-button"])::after,
+body:has([data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"]) div:has(> .surface-composer-card)::after {
+  opacity: 0.96;
+  transform: scale(1.06);
+  filter: drop-shadow(0 0 12px rgba(250, 204, 21, 0.85));
+}
+
+div:has(> .surface-composer-card):has([data-testid="input-cancel-button"]) > :first-child::before,
+body:has([data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"]) div:has(> .surface-composer-card) > :first-child::before {
+  translate: 0px -14px;
+  background-size: 52px 56px, 44px 30px, 0px 0px;
+  filter: drop-shadow(0 0 18px rgba(168, 85, 247, 0.78));
+  animation:
+    sc-hat-loop 3.2s ease-in-out infinite,
+    sc-sparks-up 1.6s ease-out infinite;
+}
+
+div:has(> .surface-composer-card):has([data-testid="input-cancel-button"]) > :first-child::after,
+body:has([data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"]) div:has(> .surface-composer-card) > :first-child::after {
+  translate: 0px -18px;
+  animation:
+    sc-cat-loop 4.6s ease-in-out infinite,
+    sc-eyes-active 6.4s steps(1, end) infinite;
+}
+
+/* Recolor composer stop square to Spellcaster violet */
+.surface-composer-card [data-testid="input-cancel-button"] {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+  color: #A855F7 !important;
+  filter: drop-shadow(0 0 6px rgba(168, 85, 247, 0.5));
+}
+
+.surface-composer-card [data-testid="input-cancel-button"] svg,
+.surface-composer-card [data-testid="input-cancel-button"] svg rect,
+.surface-composer-card [data-testid="input-cancel-button"] svg path {
+  fill: #A855F7 !important;
+  color: #A855F7 !important;
+}
+
+.surface-composer-card [data-testid="input-cancel-button"] > div,
+.surface-composer-card [data-testid="input-cancel-button"] > span {
+  background-color: #A855F7 !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after,
+  div:has(> .surface-composer-card)::before,
+  div:has(> .surface-composer-card)::after,
+  div:has(> .surface-composer-card) > :first-child::before,
+  div:has(> .surface-composer-card) > :first-child::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}

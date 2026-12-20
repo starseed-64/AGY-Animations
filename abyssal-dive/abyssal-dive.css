@@ -1,0 +1,415 @@
+/* ==========================================================================
+   Abyssal Dive — Antigravity composer pixel mascot animation
+
+   States:
+   - Idle:    strictly upright (0deg) jellyfish & coral pufferfish bobbing gently on rim
+   - Typing:  jellyfish levitates slightly upright (0deg) exhaling tiny slow air bubbles
+   - Active:  calm upright bell pulse, slow rising air bubbles & peaceful manta ray glide
+   - Landing: cushioned upright float-down with gentle air bubbles (no cloud dust)
+
+   Requires AGY Powertools: https://github.com/WhiteBr1ck/agy-powertools
+   Repository: https://github.com/starseed-64/AGY-Animations
+   ========================================================================== */
+
+@property --ad-idle   { syntax: "<number>"; inherits: true; initial-value: 1; }
+@property --ad-typing { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --ad-active { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --ad-flight { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+@property --ad-y  { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --ad-sx { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --ad-sy { syntax: "<number>"; inherits: false; initial-value: 0; }
+
+/* Keep composer card & top queued message above backdrops with visible overflow */
+.surface-composer-card,
+div:has(> .surface-composer-card) > :first-child {
+  position: relative !important;
+  overflow: visible !important;
+  z-index: 2;
+}
+
+/* State envelope host */
+div:has(> .surface-composer-card) {
+  position: relative;
+  --ad-idle: 1;
+  --ad-typing: 0;
+  --ad-active: 0;
+  --ad-flight: 0;
+  transition:
+    --ad-idle 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    --ad-typing 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    --ad-active 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+    --ad-flight 1.75s linear;
+}
+
+/* --------------------------------------------------------------------------
+   Soft underwater bioluminescent orb + very slow rising pixel air bubbles
+   -------------------------------------------------------------------------- */
+div:has(> .surface-composer-card)::before {
+  content: "";
+  position: absolute;
+  right: -135px;
+  bottom: calc(100% - 22px);
+  width: 440px;
+  height: 274px;
+  z-index: 1;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse 46% 46% at 50% 50%, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.5) 45%, rgba(0, 0, 0, 0.12) 74%, transparent 100%);
+  mask-image: radial-gradient(ellipse 46% 46% at 50% 50%, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.5) 45%, rgba(0, 0, 0, 0.12) 74%, transparent 100%);
+  background-repeat: no-repeat;
+  background-image: radial-gradient(circle at 50% 64%, rgba(34, 211, 238, 0.24) 0%, rgba(192, 132, 252, 0.14) 28%, rgba(29, 78, 216, 0.08) 46%, transparent 64%);
+  opacity: 0.45;
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Slow-rising pixel air bubble layer behind sprites */
+div:has(> .surface-composer-card)::after {
+  content: "";
+  position: absolute;
+  right: -10px;
+  bottom: calc(100% - 6px);
+  width: 300px;
+  height: 244px;
+  z-index: 1;
+  pointer-events: none;
+  image-rendering: pixelated;
+  -webkit-mask-image: radial-gradient(ellipse 52% 52% at 68% 55%, #000 0%, rgba(0, 0, 0, 0.5) 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 52% 52% at 68% 55%, #000 0%, rgba(0, 0, 0, 0.5) 55%, transparent 100%);
+  background-repeat: repeat-y;
+  background-size: 260px 244px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='244' viewBox='0 0 260 244'%3E%3Crect x='146' y='44' width='6' height='6' fill='none' stroke='%23A5F3FC' stroke-opacity='0.65' stroke-width='1.2'/%3E%3Crect x='147' y='45' width='1.6' height='1.6' fill='%23ECFEFF' fill-opacity='0.8'/%3E%3Crect x='204' y='118' width='8' height='8' fill='none' stroke='%2367E8F9' stroke-opacity='0.6' stroke-width='1.2'/%3E%3Crect x='206' y='120' width='2' height='2' fill='%23ECFEFF' fill-opacity='0.8'/%3E%3Crect x='122' y='176' width='5' height='5' fill='none' stroke='%23A5F3FC' stroke-opacity='0.55' stroke-width='1'/%3E%3Crect x='234' y='204' width='6' height='6' fill='none' stroke='%23C084FC' stroke-opacity='0.5' stroke-width='1.1'/%3E%3Crect x='176' y='162' width='4' height='4' fill='none' stroke='%2367E8F9' stroke-opacity='0.55' stroke-width='1'/%3E%3Crect x='186' y='28' width='5' height='5' fill='none' stroke='%23ECFEFF' stroke-opacity='0.48' stroke-width='1'/%3E%3C/svg%3E");
+  opacity: 0.16;
+  transition: opacity 0.95s ease;
+  animation: ad-bubbles-rise 10.5s linear infinite;
+}
+
+@keyframes ad-bubbles-rise {
+  from { background-position: 0px 244px; }
+  to   { background-position: 0px 0px; }
+}
+
+/* --------------------------------------------------------------------------
+   Whole-screen subtle slow-rising bubbles (Active only, faded off left sidebar)
+   -------------------------------------------------------------------------- */
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: -244px;
+  left: 0;
+  z-index: 10;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.1s ease;
+  will-change: transform, opacity;
+  image-rendering: pixelated;
+  -webkit-mask-image: linear-gradient(to right, transparent 0px, transparent 220px, rgba(0, 0, 0, 0.45) 290px, #000 380px, #000 100%);
+  mask-image: linear-gradient(to right, transparent 0px, transparent 220px, rgba(0, 0, 0, 0.45) 290px, #000 380px, #000 100%);
+  background-repeat: repeat;
+  background-size: 360px 244px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='244' viewBox='0 0 360 244'%3E%3Crect x='46' y='52' width='5' height='5' fill='none' stroke='%23A5F3FC' stroke-opacity='0.24' stroke-width='1'/%3E%3Crect x='142' y='138' width='6' height='6' fill='none' stroke='%2367E8F9' stroke-opacity='0.22' stroke-width='1'/%3E%3Crect x='236' y='74' width='4' height='4' fill='none' stroke='%23ECFEFF' stroke-opacity='0.2' stroke-width='1'/%3E%3Crect x='308' y='184' width='5' height='5' fill='none' stroke='%23C084FC' stroke-opacity='0.18' stroke-width='1'/%3E%3Crect x='88' y='204' width='4' height='4' fill='none' stroke='%2367E8F9' stroke-opacity='0.2' stroke-width='1'/%3E%3Crect x='272' y='28' width='5' height='5' fill='none' stroke='%23A5F3FC' stroke-opacity='0.22' stroke-width='1'/%3E%3C/svg%3E");
+}
+
+body:has(.surface-composer-card [data-testid="input-cancel-button"], [data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"])::after {
+  opacity: 0.72;
+  animation: ad-global-bubbles 14.5s linear infinite;
+}
+
+@keyframes ad-global-bubbles {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(0, -244px, 0); }
+}
+
+/* Peaceful slow-gliding pixel manta ray cameo in lower-right (Active only) */
+body::before {
+  content: "";
+  position: fixed;
+  right: 16px;
+  bottom: 84px;
+  width: 34px;
+  height: 24px;
+  z-index: 9;
+  pointer-events: none;
+  image-rendering: pixelated;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 12' shape-rendering='crispEdges'%3E%3Crect x='6' y='4' width='6' height='4' fill='%230284C7'/%3E%3Crect x='3' y='3' width='4' height='2' fill='%2338BDF8'/%3E%3Crect x='1' y='2' width='3' height='1' fill='%23A5F3FC'/%3E%3Crect x='11' y='3' width='4' height='2' fill='%2338BDF8'/%3E%3Crect x='14' y='2' width='3' height='1' fill='%23A5F3FC'/%3E%3Crect x='7' y='5' width='4' height='2' fill='%2338BDF8'/%3E%3Crect x='8' y='8' width='2' height='2' fill='%230284C7'/%3E%3Crect x='9' y='10' width='1' height='2' fill='%23A5F3FC'/%3E%3C/svg%3E");
+  animation: ad-manta-glide 13s ease-in-out infinite paused;
+}
+
+body:has(.surface-composer-card [data-testid="input-cancel-button"], [data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"])::before {
+  opacity: 0.44;
+  animation-play-state: running;
+}
+
+@keyframes ad-manta-glide {
+  0%   { transform: translate(34px, 14px); }
+  50%  { transform: translate(-28px, -16px); }
+  100% { transform: translate(-74px, -32px); }
+}
+
+/* --------------------------------------------------------------------------
+   Shared sprite setup (rides cleanly on top of queued messages too)
+   ::before = Crystal Jellyfish (52x56 center) + near bubbles + landing air bubbles
+   ::after  = Coral Pufferfish (31x32) + independent shifting pupil layer
+   -------------------------------------------------------------------------- */
+div:has(> .surface-composer-card) > :first-child::before,
+div:has(> .surface-composer-card) > :first-child::after {
+  content: "";
+  position: absolute;
+  z-index: 8;
+  pointer-events: none;
+  image-rendering: pixelated;
+  backface-visibility: hidden;
+  background-repeat: no-repeat;
+}
+
+div:has(> .surface-composer-card) > :first-child::before {
+  /* Landing bubbles ONLY show on Active -> Idle (--ad-flight: 1 -> 0) */
+  --ad-land-in: clamp(0, (0.99 - var(--ad-flight)) / 0.18, 1);
+  --ad-land-out: clamp(0, var(--ad-flight) / 0.72, 1);
+  --ad-land: calc(var(--ad-land-in) * var(--ad-land-out));
+  --ad-prog: calc(1 - var(--ad-flight));
+
+  right: 6px; /* 120px canvas centered at right: 66px => 52px sprite sits at right: 40px */
+  bottom: calc(100% - 2px);
+  width: 120px;
+  height: 112px;
+  transform-origin: center bottom;
+  translate: 0px 0px;
+  rotate: 0deg;
+  transform:
+    translate3d(0px, calc(var(--ad-y) * 1px), 0)
+    scale(calc(1 + var(--ad-sx)), calc(1 + var(--ad-sy)));
+  background-image:
+    /* 1. Crystal Jellyfish (16x16 crisp pixel art, strictly upright 0deg) */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='5' y='1' width='6' height='1' fill='%23A5F3FC'/%3E%3Crect x='3' y='2' width='10' height='1' fill='%2367E8F9'/%3E%3Crect x='5' y='2' width='2' height='1' fill='%23ECFEFF'/%3E%3Crect x='2' y='3' width='12' height='2' fill='%2322D3EE'/%3E%3Crect x='4' y='3' width='2' height='1' fill='%23ECFEFF'/%3E%3Crect x='1' y='5' width='14' height='3' fill='%2306B6D4'/%3E%3Crect x='2' y='5' width='12' height='2' fill='%2322D3EE'/%3E%3Crect x='10' y='4' width='2' height='1' fill='%23C084FC' opacity='0.75'/%3E%3Crect x='5' y='6' width='1' height='2' fill='%230F172A'/%3E%3Crect x='10' y='6' width='1' height='2' fill='%230F172A'/%3E%3Crect x='4' y='8' width='1' height='1' fill='%23F472B6'/%3E%3Crect x='11' y='8' width='1' height='1' fill='%23F472B6'/%3E%3Crect x='1' y='8' width='14' height='2' fill='%23C084FC'/%3E%3Crect x='2' y='9' width='2' height='1' fill='%23F472B6'/%3E%3Crect x='6' y='9' width='4' height='1' fill='%23F472B6'/%3E%3Crect x='12' y='9' width='2' height='1' fill='%23F472B6'/%3E%3Crect x='2' y='10' width='2' height='3' fill='%2367E8F9'/%3E%3Crect x='5' y='10' width='1' height='4' fill='%23C084FC'/%3E%3Crect x='7' y='10' width='2' height='3' fill='%23A5F3FC'/%3E%3Crect x='10' y='10' width='1' height='4' fill='%23F472B6'/%3E%3Crect x='12' y='10' width='2' height='3' fill='%2367E8F9'/%3E%3C/svg%3E"),
+    /* 2. Small rising bubbles right above jellyfish (Typing / Active) */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 16' shape-rendering='crispEdges'%3E%3Crect x='2' y='10' width='3' height='3' fill='none' stroke='%23A5F3FC' stroke-width='0.9'/%3E%3Crect x='3' y='11' width='1' height='1' fill='%23FFFFFF'/%3E%3Crect x='7' y='5' width='3' height='3' fill='none' stroke='%2367E8F9' stroke-width='0.9'/%3E%3Crect x='8' y='6' width='1' height='1' fill='%23ECFEFF'/%3E%3Crect x='4' y='1' width='2' height='2' fill='none' stroke='%23A5F3FC' stroke-width='0.8'/%3E%3C/svg%3E"),
+    /* 3. Landing air bubbles LEFT (only on Active -> Idle) */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 18' shape-rendering='crispEdges'%3E%3Crect x='3' y='11' width='4' height='4' fill='none' stroke='%23A5F3FC' stroke-width='0.9'/%3E%3Crect x='4' y='12' width='1' height='1' fill='%23FFFFFF'/%3E%3Crect x='7' y='6' width='3' height='3' fill='none' stroke='%2367E8F9' stroke-width='0.8'/%3E%3Crect x='8' y='7' width='1' height='1' fill='%23ECFEFF'/%3E%3Crect x='2' y='2' width='2' height='2' fill='none' stroke='%23A5F3FC' stroke-width='0.8'/%3E%3C/svg%3E"),
+    /* 4. Landing air bubbles RIGHT (only on Active -> Idle) */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 18' shape-rendering='crispEdges'%3E%3Crect x='5' y='12' width='4' height='4' fill='none' stroke='%23A5F3FC' stroke-width='0.9'/%3E%3Crect x='6' y='13' width='1' height='1' fill='%23FFFFFF'/%3E%3Crect x='2' y='7' width='3' height='3' fill='none' stroke='%2367E8F9' stroke-width='0.8'/%3E%3Crect x='3' y='8' width='1' height='1' fill='%23ECFEFF'/%3E%3Crect x='7' y='2' width='2' height='2' fill='none' stroke='%23C084FC' stroke-width='0.8'/%3E%3C/svg%3E");
+  background-position:
+    center bottom,
+    center 24px,
+    calc(18px - var(--ad-prog) * 10px) calc(82px - var(--ad-prog) * 34px),
+    calc(78px + var(--ad-prog) * 10px) calc(84px - var(--ad-prog) * 36px);
+  background-size:
+    52px 56px,
+    0px 0px,
+    calc(24px * var(--ad-land)) calc(36px * var(--ad-land)),
+    calc(24px * var(--ad-land)) calc(36px * var(--ad-land));
+  filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.34));
+  transition:
+    translate 1.35s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.85s ease,
+    background-size 0.5s ease-out;
+  animation: ad-jelly-loop 3.6s ease-in-out infinite;
+}
+
+@keyframes ad-jelly-loop {
+  0%, 100% {
+    --ad-y: 0;
+    --ad-sx: calc(0.04 * var(--ad-active));
+    --ad-sy: calc(-0.04 * var(--ad-active));
+  }
+  50% {
+    --ad-y: calc(-2 * var(--ad-idle) - 2.2 * var(--ad-typing) - 4.5 * var(--ad-active));
+    --ad-sx: calc(-0.04 * var(--ad-active));
+    --ad-sy: calc(0.05 * var(--ad-active));
+  }
+}
+
+@keyframes ad-near-bubbles {
+  0% {
+    background-position:
+      center bottom,
+      center 30px,
+      calc(18px - var(--ad-prog) * 10px) calc(82px - var(--ad-prog) * 34px),
+      calc(78px + var(--ad-prog) * 10px) calc(84px - var(--ad-prog) * 36px);
+  }
+  100% {
+    background-position:
+      center bottom,
+      center 6px,
+      calc(18px - var(--ad-prog) * 10px) calc(82px - var(--ad-prog) * 34px),
+      calc(78px + var(--ad-prog) * 10px) calc(84px - var(--ad-prog) * 36px);
+  }
+}
+
+/* Companion: Coral Pufferfish + independent shifting pupils */
+div:has(> .surface-composer-card) > :first-child::after {
+  right: 112px;
+  bottom: calc(100% - 2px);
+  width: 31px;
+  height: 32px;
+  transform-origin: center bottom;
+  translate: 0px 0px;
+  transform: translate3d(0px, calc(var(--ad-y) * 1px), 0);
+  background-position: 0px 0px, center bottom;
+  background-size: 31px 32px, 31px 32px;
+  background-image:
+    /* 1. Pupils */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='4' y='6' width='2' height='2' fill='%230F172A'/%3E%3Crect x='10' y='6' width='2' height='2' fill='%230F172A'/%3E%3C/svg%3E"),
+    /* 2. Pufferfish body */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='7' y='1' width='2' height='1' fill='%23FDA4AF'/%3E%3Crect x='4' y='2' width='1' height='1' fill='%23FB7185'/%3E%3Crect x='11' y='2' width='1' height='1' fill='%23FB7185'/%3E%3Crect x='4' y='3' width='8' height='2' fill='%23FB7185'/%3E%3Crect x='2' y='5' width='12' height='5' fill='%23F43F5E'/%3E%3Crect x='3' y='4' width='10' height='4' fill='%23FB7185'/%3E%3Crect x='5' y='3' width='3' height='1' fill='%23FDA4AF'/%3E%3Crect x='1' y='7' width='1' height='2' fill='%23FDA4AF'/%3E%3Crect x='14' y='7' width='1' height='2' fill='%23FDA4AF'/%3E%3Crect x='3' y='10' width='10' height='3' fill='%23FEF3C7'/%3E%3Crect x='5' y='13' width='6' height='1' fill='%23FDE68A'/%3E%3Crect x='2' y='10' width='1' height='1' fill='%23FB7185'/%3E%3Crect x='13' y='10' width='1' height='1' fill='%23FB7185'/%3E%3Crect x='4' y='13' width='1' height='1' fill='%23F43F5E'/%3E%3Crect x='11' y='13' width='1' height='1' fill='%23F43F5E'/%3E%3Crect x='3' y='5' width='3' height='4' fill='%23FFFFFF'/%3E%3Crect x='9' y='5' width='3' height='4' fill='%23FFFFFF'/%3E%3C/svg%3E");
+  filter: drop-shadow(0 4px 10px rgba(244, 114, 182, 0.5));
+  transition: translate 1.15s cubic-bezier(0.22, 1, 0.36, 1), filter 0.85s ease;
+  animation:
+    ad-puffer-loop 4.2s ease-in-out infinite,
+    ad-eyes-idle 14s steps(1, end) infinite;
+}
+
+@keyframes ad-puffer-loop {
+  0%, 100% { --ad-y: 0; }
+  50%      { --ad-y: calc(-1.8 * var(--ad-idle) - 3 * var(--ad-active)); }
+}
+
+@keyframes ad-eyes-idle {
+  0%, 100% { background-position: 0px 0px, center bottom; }
+  22%      { background-position: -1.4px 0px, center bottom; }
+  27%      { background-position: 0px 0px, center bottom; }
+  52%      { background-position: 1.2px -1.2px, center bottom; }
+  58%      { background-position: 0px 0px, center bottom; }
+  74%      { background-position: -1.2px 1.2px, center bottom; }
+  79%      { background-position: 0px 0px, center bottom; }
+  90%      { background-position: 1.3px 0px, center bottom; }
+  94%      { background-position: 0px 0px, center bottom; }
+}
+
+@keyframes ad-eyes-typing {
+  0%, 100% { background-position: 1.5px -1.3px, center bottom; }
+  50%      { background-position: 1.7px -0.4px, center bottom; }
+}
+
+@keyframes ad-eyes-active {
+  0%, 100% { background-position: 0.8px -0.8px, center bottom; }
+  28%      { background-position: -1px -0.5px, center bottom; }
+  56%      { background-position: 1.2px 0.6px, center bottom; }
+  82%      { background-position: -0.4px -0.8px, center bottom; }
+}
+
+/* --------------------------------------------------------------------------
+   TYPING STATE — gentle upright levitation (0deg) + tiny rising bubbles
+   -------------------------------------------------------------------------- */
+body:not(:has([data-testid="input-cancel-button"], [data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"])) div:has(> .surface-composer-card:first-child):has(textarea[placeholder]:not(:placeholder-shown), button[aria-label*="send" i]:not(:disabled), [data-testid*="send" i]:not(:disabled)) {
+  --ad-idle: 0;
+  --ad-typing: 1;
+  --ad-active: 0;
+  --ad-flight: 0;
+  transition:
+    --ad-idle 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    --ad-typing 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    --ad-active 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+    --ad-flight 0.3s ease-out;
+}
+
+body:not(:has([data-testid="input-cancel-button"], [data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"])) div:has(> .surface-composer-card:first-child):has(textarea[placeholder]:not(:placeholder-shown), button[aria-label*="send" i]:not(:disabled), [data-testid*="send" i]:not(:disabled))::before {
+  opacity: 0.68;
+}
+
+body:not(:has([data-testid="input-cancel-button"], [data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"])) div:has(> .surface-composer-card:first-child):has(textarea[placeholder]:not(:placeholder-shown), button[aria-label*="send" i]:not(:disabled), [data-testid*="send" i]:not(:disabled))::after {
+  opacity: 0.36;
+}
+
+body:not(:has([data-testid="input-cancel-button"], [data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"])) div:has(> .surface-composer-card:first-child):has(textarea[placeholder]:not(:placeholder-shown), button[aria-label*="send" i]:not(:disabled), [data-testid*="send" i]:not(:disabled)) > :first-child::before {
+  translate: 0px -11px;
+  rotate: 0deg;
+  background-size: 52px 56px, 22px 28px, 0px 0px, 0px 0px;
+  filter: drop-shadow(0 4px 12px rgba(14, 165, 233, 0.52));
+  animation:
+    ad-jelly-loop 3.2s ease-in-out infinite,
+    ad-near-bubbles 3.2s linear infinite;
+}
+
+body:not(:has([data-testid="input-cancel-button"], [data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"])) div:has(> .surface-composer-card:first-child):has(textarea[placeholder]:not(:placeholder-shown), button[aria-label*="send" i]:not(:disabled), [data-testid*="send" i]:not(:disabled)) > :first-child::after {
+  animation:
+    ad-puffer-loop 4.2s ease-in-out infinite,
+    ad-eyes-typing 3.2s steps(1, end) infinite;
+}
+
+/* --------------------------------------------------------------------------
+   ACTIVE STATE — calm upright bell pulse & slow rising air bubbles
+   -------------------------------------------------------------------------- */
+div:has(> .surface-composer-card):has([data-testid="input-cancel-button"]),
+body:has([data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"]) div:has(> .surface-composer-card) {
+  --ad-idle: 0;
+  --ad-typing: 0;
+  --ad-active: 1;
+  --ad-flight: 1;
+  transition:
+    --ad-idle 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    --ad-typing 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    --ad-active 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+    --ad-flight 0s;
+}
+
+div:has(> .surface-composer-card):has([data-testid="input-cancel-button"])::before,
+body:has([data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"]) div:has(> .surface-composer-card)::before {
+  opacity: 0.96;
+  background-image: radial-gradient(circle at 50% 54%, rgba(34, 211, 238, 0.3) 0%, rgba(14, 165, 233, 0.16) 30%, rgba(192, 132, 252, 0.1) 50%, transparent 70%);
+}
+
+div:has(> .surface-composer-card):has([data-testid="input-cancel-button"])::after,
+body:has([data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"]) div:has(> .surface-composer-card)::after {
+  opacity: 0.78;
+}
+
+div:has(> .surface-composer-card):has([data-testid="input-cancel-button"]) > :first-child::before,
+body:has([data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"]) div:has(> .surface-composer-card) > :first-child::before {
+  translate: 0px -28px;
+  rotate: 0deg;
+  background-size: 52px 56px, 24px 30px, 0px 0px, 0px 0px;
+  filter: drop-shadow(0 8px 18px rgba(34, 211, 238, 0.68));
+  animation:
+    ad-jelly-loop 3.4s ease-in-out infinite,
+    ad-near-bubbles 2.6s linear infinite;
+}
+
+div:has(> .surface-composer-card):has([data-testid="input-cancel-button"]) > :first-child::after,
+body:has([data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"]) div:has(> .surface-composer-card) > :first-child::after {
+  translate: 0px -14px;
+  animation:
+    ad-puffer-loop 3.9s ease-in-out infinite,
+    ad-eyes-active 6.4s steps(1, end) infinite;
+}
+
+/* Recolor composer stop square to Abyssal Dive cyan */
+.surface-composer-card [data-testid="input-cancel-button"] {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+  color: #22D3EE !important;
+  filter: drop-shadow(0 0 6px rgba(34, 211, 238, 0.5));
+}
+
+.surface-composer-card [data-testid="input-cancel-button"] svg,
+.surface-composer-card [data-testid="input-cancel-button"] svg rect,
+.surface-composer-card [data-testid="input-cancel-button"] svg path {
+  fill: #22D3EE !important;
+  color: #22D3EE !important;
+}
+
+.surface-composer-card [data-testid="input-cancel-button"] > div,
+.surface-composer-card [data-testid="input-cancel-button"] > span {
+  background-color: #22D3EE !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after,
+  div:has(> .surface-composer-card)::before,
+  div:has(> .surface-composer-card)::after,
+  div:has(> .surface-composer-card) > :first-child::before,
+  div:has(> .surface-composer-card) > :first-child::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}

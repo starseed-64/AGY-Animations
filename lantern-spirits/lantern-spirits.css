@@ -1,0 +1,368 @@
+/* ==========================================================================
+   Lantern Spirits — Antigravity composer pixel mascot animation
+
+   States:
+   - Idle:    cozy paper sky lantern & soot sprite resting calmly beside the rim
+   - Typing:  lantern softly levitates slightly above rim with calm float
+   - Active:  levitates mid-air amid distant floating lanterns, fireflies,
+              sakura petals & a misty shrine Torii gate rising from the ground
+   - Landing: straight vertical descent with subtle horizontal sway (no cloud);
+              Torii gate sinks & fades smoothly back into the ground
+
+   Requires AGY Powertools: https://github.com/WhiteBr1ck/agy-powertools
+   Repository: https://github.com/starseed-64/AGY-Animations
+   ========================================================================== */
+
+@property --ls-idle   { syntax: "<number>"; inherits: true; initial-value: 1; }
+@property --ls-typing { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --ls-active { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --ls-flight { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+@property --ls-x { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --ls-y { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --ls-r { syntax: "<number>"; inherits: false; initial-value: 0; }
+
+/* Keep composer card & top queued message above backdrops with visible overflow */
+.surface-composer-card,
+div:has(> .surface-composer-card) > :first-child {
+  position: relative !important;
+  overflow: visible !important;
+  z-index: 2;
+}
+
+div:has(> .surface-composer-card) {
+  position: relative;
+  --ls-idle: 1;
+  --ls-typing: 0;
+  --ls-active: 0;
+  --ls-flight: 0;
+  transition:
+    --ls-idle 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    --ls-typing 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    --ls-active 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+    --ls-flight 1.5s cubic-bezier(0.25, 0.85, 0.35, 1);
+}
+
+/* --------------------------------------------------------------------------
+   ::before = Warm amber glow orb + distant floating pixel lanterns & fireflies
+   ::after  = Misty Japanese Shrine Torii gate rising out of the ground (Active)
+   -------------------------------------------------------------------------- */
+div:has(> .surface-composer-card)::before {
+  content: "";
+  position: absolute;
+  right: -135px;
+  bottom: calc(100% - 22px);
+  width: 440px;
+  height: 274px;
+  z-index: 1;
+  pointer-events: none;
+  image-rendering: pixelated;
+  -webkit-mask-image: radial-gradient(ellipse 48% 48% at 50% 50%, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.5) 48%, rgba(0, 0, 0, 0.12) 76%, transparent 100%);
+  mask-image: radial-gradient(ellipse 48% 48% at 50% 50%, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.5) 48%, rgba(0, 0, 0, 0.12) 76%, transparent 100%);
+  background-repeat: no-repeat;
+  background-image: radial-gradient(circle at 50% 62%, rgba(251, 191, 36, 0.22) 0%, rgba(249, 115, 22, 0.12) 28%, rgba(99, 102, 241, 0.06) 46%, transparent 64%);
+  opacity: 0.42;
+  transition: opacity 0.9s ease;
+}
+
+div:has(> .surface-composer-card)::after {
+  content: "";
+  position: absolute;
+  right: 148px;
+  bottom: calc(100% - 2px);
+  width: 152px;
+  height: 68px;
+  z-index: 1;
+  pointer-events: none;
+  image-rendering: pixelated;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center bottom;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 22' shape-rendering='crispEdges'%3E%3Crect x='0' y='20' width='48' height='2' fill='%231E1B4B'/%3E%3Crect x='2' y='18' width='12' height='2' fill='%231E1B4B'/%3E%3Crect x='34' y='18' width='13' height='2' fill='%231E1B4B'/%3E%3Crect x='4' y='12' width='2' height='6' fill='%23312E81'/%3E%3Crect x='3' y='13' width='4' height='2' fill='%231E1B4B'/%3E%3Crect x='2' y='15' width='6' height='2' fill='%231E1B4B'/%3E%3Crect x='38' y='10' width='2' height='8' fill='%23312E81'/%3E%3Crect x='36' y='11' width='6' height='2' fill='%231E1B4B'/%3E%3Crect x='35' y='14' width='8' height='2' fill='%231E1B4B'/%3E%3Crect x='43' y='14' width='2' height='4' fill='%23312E81'/%3E%3Crect x='42' y='15' width='4' height='2' fill='%231E1B4B'/%3E%3Crect x='13' y='6' width='22' height='2' fill='%237F1D1D'/%3E%3Crect x='11' y='5' width='26' height='1' fill='%23991B1B'/%3E%3Crect x='15' y='9' width='18' height='1' fill='%23991B1B'/%3E%3Crect x='23' y='8' width='2' height='2' fill='%23451A03'/%3E%3Crect x='17' y='8' width='2' height='12' fill='%237F1D1D'/%3E%3Crect x='29' y='8' width='2' height='12' fill='%237F1D1D'/%3E%3Crect x='16' y='18' width='4' height='2' fill='%23312E81'/%3E%3Crect x='28' y='18' width='4' height='2' fill='%23312E81'/%3E%3Crect x='10' y='15' width='3' height='1' fill='%23312E81'/%3E%3Crect x='11' y='14' width='1' height='1' fill='%234338CA'/%3E%3Crect x='10' y='16' width='3' height='2' fill='%234338CA'/%3E%3Crect x='11' y='16' width='1' height='2' fill='%23F59E0B'/%3E%3Crect x='11' y='16' width='1' height='1' fill='%23FEF08A'/%3E%3Crect x='11' y='18' width='1' height='2' fill='%23312E81'/%3E%3C/svg%3E");
+  opacity: 0;
+  transform: translateY(42px);
+  transition:
+    opacity 1.35s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* --------------------------------------------------------------------------
+   Whole-screen distant floating lanterns, fireflies & sakura petals (Active only)
+   -------------------------------------------------------------------------- */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: -244px;
+  left: 0;
+  z-index: 9;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.1s ease;
+  image-rendering: pixelated;
+  -webkit-mask-image: linear-gradient(to right, transparent 0px, transparent 220px, rgba(0, 0, 0, 0.45) 290px, #000 380px, #000 100%);
+  mask-image: linear-gradient(to right, transparent 0px, transparent 220px, rgba(0, 0, 0, 0.45) 290px, #000 380px, #000 100%);
+  background-repeat: repeat;
+  background-size: 320px 244px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='244' viewBox='0 0 320 244'%3E%3Crect x='76' y='52' width='6' height='7' fill='%23F97316' fill-opacity='0.44'/%3E%3Crect x='77' y='53' width='4' height='5' fill='%23FBBF24' fill-opacity='0.52'/%3E%3Crect x='78' y='54' width='2' height='3' fill='%23FEF08A' fill-opacity='0.68'/%3E%3Crect x='77' y='51' width='4' height='1' fill='%2378350F' fill-opacity='0.44'/%3E%3Crect x='172' y='138' width='5' height='6' fill='%23EA580C' fill-opacity='0.4'/%3E%3Crect x='173' y='139' width='3' height='4' fill='%23FBBF24' fill-opacity='0.5'/%3E%3Crect x='174' y='140' width='1' height='2' fill='%23FEF08A' fill-opacity='0.64'/%3E%3Crect x='254' y='34' width='5' height='6' fill='%23F97316' fill-opacity='0.4'/%3E%3Crect x='255' y='35' width='3' height='4' fill='%23FDE047' fill-opacity='0.48'/%3E%3Crect x='256' y='36' width='1' height='2' fill='%23FFFFFF' fill-opacity='0.58'/%3E%3Crect x='294' y='168' width='6' height='7' fill='%23DC2626' fill-opacity='0.4'/%3E%3Crect x='295' y='169' width='4' height='5' fill='%23F97316' fill-opacity='0.5'/%3E%3Crect x='296' y='170' width='2' height='3' fill='%23FEF08A' fill-opacity='0.62'/%3E%3Crect x='122' y='92' width='2' height='2' fill='%23FEF08A' fill-opacity='0.58'/%3E%3Crect x='218' y='88' width='2' height='2' fill='%23FDE047' fill-opacity='0.54'/%3E%3Crect x='148' y='188' width='1' height='3' fill='%23FEF08A' fill-opacity='0.52'/%3E%3Crect x='147' y='189' width='3' height='1' fill='%23FEF08A' fill-opacity='0.52'/%3E%3C/svg%3E");
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: -244px;
+  left: 0;
+  z-index: 10;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.1s ease;
+  image-rendering: pixelated;
+  -webkit-mask-image: linear-gradient(to right, transparent 0px, transparent 220px, rgba(0, 0, 0, 0.45) 290px, #000 380px, #000 100%);
+  mask-image: linear-gradient(to right, transparent 0px, transparent 220px, rgba(0, 0, 0, 0.45) 290px, #000 380px, #000 100%);
+  background-repeat: repeat;
+  background-size: 290px 244px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='290' height='244' viewBox='0 0 290 244'%3E%3Crect x='88' y='38' width='3' height='2' fill='%23F9A8D4' fill-opacity='0.48'/%3E%3Crect x='90' y='37' width='2' height='1' fill='%23FBCFE8' fill-opacity='0.54'/%3E%3Crect x='158' y='110' width='3' height='2' fill='%23F9A8D4' fill-opacity='0.45'/%3E%3Crect x='157' y='109' width='2' height='1' fill='%23FBCFE8' fill-opacity='0.5'/%3E%3Crect x='226' y='62' width='3' height='2' fill='%23FBCFE8' fill-opacity='0.48'/%3E%3Crect x='194' y='168' width='3' height='2' fill='%23F9A8D4' fill-opacity='0.42'/%3E%3Crect x='118' y='204' width='3' height='2' fill='%23FBCFE8' fill-opacity='0.4'/%3E%3Crect x='260' y='142' width='3' height='2' fill='%23F9A8D4' fill-opacity='0.42'/%3E%3Crect x='138' y='26' width='1.8' height='1.8' fill='%23FFFFFF' fill-opacity='0.48'/%3E%3Crect x='212' y='128' width='1.8' height='1.8' fill='%23FDE047' fill-opacity='0.48'/%3E%3Crect x='244' y='24' width='1.6' height='1.6' fill='%23FEF08A' fill-opacity='0.45'/%3E%3C/svg%3E");
+}
+
+body:has(.surface-composer-card [data-testid="input-cancel-button"], [data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"])::before {
+  opacity: 0.78;
+  animation: ls-lanterns-rise 11.5s linear infinite;
+}
+
+body:has(.surface-composer-card [data-testid="input-cancel-button"], [data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"])::after {
+  opacity: 0.58;
+  animation: ls-petals-drift 15s linear infinite;
+}
+
+@keyframes ls-lanterns-rise {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(0, -244px, 0); }
+}
+
+@keyframes ls-petals-drift {
+  from { transform: translate3d(24px, 0, 0); }
+  to   { transform: translate3d(-12px, -244px, 0); }
+}
+
+/* --------------------------------------------------------------------------
+   Shared sprite setup (rides cleanly on top of queued messages too)
+   ::before = Paper Sky Lantern (52x56) + swaying crimson-gold tassel
+   ::after  = Fuzzy Soot Sprite (31x32) + independent shifting pupil layer
+   -------------------------------------------------------------------------- */
+div:has(> .surface-composer-card) > :first-child::before,
+div:has(> .surface-composer-card) > :first-child::after {
+  content: "";
+  position: absolute;
+  z-index: 8;
+  pointer-events: none;
+  image-rendering: pixelated;
+  backface-visibility: hidden;
+  background-repeat: no-repeat;
+}
+
+div:has(> .surface-composer-card) > :first-child::before {
+  /* Subtle feather-light horizontal sway ONLY while landing (Active -> Idle, flight: 1 -> 0) */
+  --ls-sway-env: calc(clamp(0, (1 - var(--ls-flight)) * 6, 1) * clamp(0, var(--ls-flight) * 3, 1));
+  --ls-sway-x: calc((var(--ls-flight) - 0.5) * 6 * var(--ls-sway-env));
+
+  right: 40px;
+  bottom: calc(100% - 30px);
+  width: 52px;
+  height: 84px;
+  transform-origin: center 4px;
+  translate: 0px 0px;
+  transform:
+    translate3d(calc((var(--ls-x) + var(--ls-sway-x)) * 1px), calc(var(--ls-y) * 1px), 0)
+    rotate(calc(var(--ls-r) * 1deg));
+  background-image:
+    /* 1. Paper Sky Lantern (16x16 crisp pixel art) */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='7' y='0' width='2' height='1' fill='%23FBBF24'/%3E%3Crect x='6' y='1' width='1' height='1' fill='%23F59E0B'/%3E%3Crect x='9' y='1' width='1' height='1' fill='%23F59E0B'/%3E%3Crect x='4' y='2' width='8' height='1' fill='%23451A03'/%3E%3Crect x='5' y='2' width='6' height='1' fill='%2378350F'/%3E%3Crect x='3' y='3' width='10' height='2' fill='%23DC2626'/%3E%3Crect x='2' y='5' width='12' height='2' fill='%23EA580C'/%3E%3Crect x='1' y='7' width='14' height='3' fill='%23F59E0B'/%3E%3Crect x='2' y='10' width='12' height='2' fill='%23EA580C'/%3E%3Crect x='3' y='12' width='10' height='1' fill='%23DC2626'/%3E%3Crect x='4' y='4' width='8' height='7' fill='%23F97316'/%3E%3Crect x='5' y='5' width='6' height='5' fill='%23FBBF24'/%3E%3Crect x='6' y='6' width='4' height='3' fill='%23FEF08A'/%3E%3Crect x='5' y='7' width='1' height='2' fill='%231C1917'/%3E%3Crect x='10' y='7' width='1' height='2' fill='%231C1917'/%3E%3Crect x='4' y='9' width='1' height='1' fill='%23F9A8D4'/%3E%3Crect x='11' y='9' width='1' height='1' fill='%23F9A8D4'/%3E%3Crect x='4' y='13' width='8' height='1' fill='%23451A03'/%3E%3Crect x='5' y='13' width='6' height='1' fill='%2378350F'/%3E%3Crect x='7' y='14' width='2' height='2' fill='%23DC2626'/%3E%3Crect x='7' y='14' width='2' height='1' fill='%23FBBF24'/%3E%3C/svg%3E"),
+    /* 2. Swaying crimson-gold tassel underneath lantern */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 18' preserveAspectRatio='xMidYMin meet' shape-rendering='crispEdges'%3E%3Cg%3E%3CanimateTransform attributeName='transform' type='rotate' values='-5 6 0;5 6 0;-5 6 0' calcMode='spline' keySplines='0.45 0 0.55 1;0.45 0 0.55 1' dur='2.2s' repeatCount='indefinite'/%3E%3Crect x='5' y='0' width='2' height='5' fill='%23DC2626'/%3E%3Crect x='4' y='2' width='4' height='2' fill='%23FBBF24'/%3E%3Crect x='5' y='5' width='2' height='6' fill='%23EF4444'/%3E%3Crect x='4' y='9' width='1' height='2' fill='%23F97316'/%3E%3Crect x='7' y='8' width='1' height='2' fill='%23FDE047'/%3E%3Crect x='5' y='12' width='2' height='2' fill='%23F9A8D4' opacity='0.78'/%3E%3C/g%3E%3C/svg%3E");
+  background-position:
+    center 0px,
+    center 50px;
+  background-size:
+    52px 56px,
+    0px 0px;
+  filter: drop-shadow(0 0 8px rgba(249, 115, 22, 0.34));
+  transition:
+    translate 1.5s cubic-bezier(0.25, 0.85, 0.35, 1),
+    filter 0.9s ease,
+    background-size 0.5s ease-out;
+  animation: ls-lantern-loop 4.4s ease-in-out infinite;
+}
+
+@keyframes ls-lantern-loop {
+  0%, 100% {
+    --ls-x: calc(-3 * var(--ls-active));
+    --ls-y: 0;
+    --ls-r: calc(-0.6 * var(--ls-idle) - 1.8 * var(--ls-active));
+  }
+  50% {
+    --ls-x: calc(3 * var(--ls-active));
+    --ls-y: calc(-1.6 * var(--ls-idle) - 2 * var(--ls-typing) - 3.5 * var(--ls-active));
+    --ls-r: calc(0.6 * var(--ls-idle) + 0.8 * var(--ls-typing) + 1.8 * var(--ls-active));
+  }
+}
+
+/* Companion: Fuzzy Soot Sprite + independent shifting pupils */
+div:has(> .surface-composer-card) > :first-child::after {
+  right: 112px;
+  bottom: calc(100% - 2px);
+  width: 31px;
+  height: 32px;
+  transform-origin: center bottom;
+  transform: translate3d(calc(var(--ls-x) * 1px), calc(var(--ls-y) * 1px), 0);
+  background-position: 0px 0px, center bottom;
+  background-size: 31px 32px, 31px 32px;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='5' y='7' width='1' height='2' fill='%230F172A'/%3E%3Crect x='10' y='7' width='1' height='2' fill='%230F172A'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='6' y='1' width='1' height='1' fill='%231E1B4B'/%3E%3Crect x='9' y='1' width='1' height='1' fill='%231E1B4B'/%3E%3Crect x='3' y='2' width='1' height='1' fill='%23312E81'/%3E%3Crect x='12' y='2' width='1' height='1' fill='%23312E81'/%3E%3Crect x='5' y='2' width='6' height='1' fill='%231E1B4B'/%3E%3Crect x='3' y='3' width='10' height='2' fill='%231E1B4B'/%3E%3Crect x='2' y='5' width='12' height='6' fill='%230F172A'/%3E%3Crect x='1' y='6' width='1' height='1' fill='%23312E81'/%3E%3Crect x='14' y='6' width='1' height='1' fill='%23312E81'/%3E%3Crect x='3' y='11' width='10' height='2' fill='%231E1B4B'/%3E%3Crect x='4' y='13' width='2' height='1' fill='%230F172A'/%3E%3Crect x='7' y='13' width='2' height='1' fill='%230F172A'/%3E%3Crect x='10' y='13' width='2' height='1' fill='%230F172A'/%3E%3Crect x='4' y='6' width='3' height='4' fill='%23FFFFFF'/%3E%3Crect x='9' y='6' width='3' height='4' fill='%23FFFFFF'/%3E%3Crect x='11' y='2' width='1' height='1' fill='%23F9A8D4'/%3E%3Crect x='12' y='1' width='1' height='1' fill='%23FDE047'/%3E%3C/svg%3E");
+  filter: drop-shadow(0 4px 10px rgba(99, 102, 241, 0.48));
+  animation:
+    ls-soot-loop 4s ease-in-out infinite,
+    ls-eyes-idle 14s steps(1, end) infinite;
+}
+
+@keyframes ls-soot-loop {
+  0%, 100% { --ls-x: 0; --ls-y: 0; }
+  50%      { --ls-x: calc(-3 * var(--ls-active)); --ls-y: calc(-1.5 * var(--ls-idle) - 3 * var(--ls-active)); }
+}
+
+@keyframes ls-eyes-idle {
+  0%, 100% { background-position: 0px 0px, center bottom; }
+  22%      { background-position: -1.4px 0px, center bottom; }
+  27%      { background-position: 0px 0px, center bottom; }
+  52%      { background-position: 1.2px -1.2px, center bottom; }
+  58%      { background-position: 0px 0px, center bottom; }
+  74%      { background-position: -1.2px 1.2px, center bottom; }
+  79%      { background-position: 0px 0px, center bottom; }
+  90%      { background-position: 1.3px 0px, center bottom; }
+  94%      { background-position: 0px 0px, center bottom; }
+}
+
+@keyframes ls-eyes-typing {
+  0%, 100% { background-position: 1.5px -1.3px, center bottom; }
+  50%      { background-position: 1.7px -0.4px, center bottom; }
+}
+
+@keyframes ls-eyes-active {
+  0%, 100% { background-position: 0.8px -0.8px, center bottom; }
+  28%      { background-position: -1px -0.5px, center bottom; }
+  56%      { background-position: 1.2px 0.6px, center bottom; }
+  82%      { background-position: -0.4px -0.8px, center bottom; }
+}
+
+/* --------------------------------------------------------------------------
+   TYPING STATE — gentle lift slightly above rim
+   -------------------------------------------------------------------------- */
+body:not(:has([data-testid="input-cancel-button"], [data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"])) div:has(> .surface-composer-card:first-child):has(textarea[placeholder]:not(:placeholder-shown), button[aria-label*="send" i]:not(:disabled), [data-testid*="send" i]:not(:disabled)) {
+  --ls-idle: 0;
+  --ls-typing: 1;
+  --ls-active: 0;
+  --ls-flight: 0;
+  transition:
+    --ls-idle 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    --ls-typing 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    --ls-active 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+    --ls-flight 0.3s ease-out;
+}
+
+body:not(:has([data-testid="input-cancel-button"], [data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"])) div:has(> .surface-composer-card:first-child):has(textarea[placeholder]:not(:placeholder-shown), button[aria-label*="send" i]:not(:disabled), [data-testid*="send" i]:not(:disabled))::before {
+  opacity: 0.68;
+}
+
+body:not(:has([data-testid="input-cancel-button"], [data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"])) div:has(> .surface-composer-card:first-child):has(textarea[placeholder]:not(:placeholder-shown), button[aria-label*="send" i]:not(:disabled), [data-testid*="send" i]:not(:disabled)) > :first-child::before {
+  translate: 0px -12px;
+  background-size: 52px 56px, 22px 28px;
+  filter: drop-shadow(0 5px 12px rgba(251, 191, 36, 0.52));
+}
+
+body:not(:has([data-testid="input-cancel-button"], [data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"])) div:has(> .surface-composer-card:first-child):has(textarea[placeholder]:not(:placeholder-shown), button[aria-label*="send" i]:not(:disabled), [data-testid*="send" i]:not(:disabled)) > :first-child::after {
+  animation:
+    ls-soot-loop 4s ease-in-out infinite,
+    ls-eyes-typing 3.2s steps(1, end) infinite;
+}
+
+/* --------------------------------------------------------------------------
+   ACTIVE STATE — calm levitation, distant lanterns, sakura petals & Torii rise
+   -------------------------------------------------------------------------- */
+div:has(> .surface-composer-card):has([data-testid="input-cancel-button"]),
+body:has([data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"]) div:has(> .surface-composer-card) {
+  --ls-idle: 0;
+  --ls-typing: 0;
+  --ls-active: 1;
+  --ls-flight: 1;
+  transition:
+    --ls-idle 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    --ls-typing 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    --ls-active 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+    --ls-flight 0s;
+}
+
+div:has(> .surface-composer-card):has([data-testid="input-cancel-button"])::before,
+body:has([data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"]) div:has(> .surface-composer-card)::before {
+  opacity: 0.96;
+  background-image: radial-gradient(circle at 50% 50%, rgba(251, 191, 36, 0.28) 0%, rgba(249, 115, 22, 0.16) 28%, rgba(239, 68, 68, 0.08) 46%, transparent 66%);
+}
+
+/* Shrine Torii gate, pine trees & stone lantern rise smoothly out of the ground */
+div:has(> .surface-composer-card):has([data-testid="input-cancel-button"])::after,
+body:has([data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"]) div:has(> .surface-composer-card)::after {
+  opacity: 0.62;
+  transform: translateY(0px);
+}
+
+div:has(> .surface-composer-card):has([data-testid="input-cancel-button"]) > :first-child::before,
+body:has([data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"]) div:has(> .surface-composer-card) > :first-child::before {
+  translate: 0px -34px;
+  background-size: 52px 56px, 24px 30px;
+  filter: drop-shadow(0 10px 20px rgba(249, 115, 22, 0.65));
+}
+
+div:has(> .surface-composer-card):has([data-testid="input-cancel-button"]) > :first-child::after,
+body:has([data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"]) div:has(> .surface-composer-card) > :first-child::after {
+  animation:
+    ls-soot-loop 3.8s ease-in-out infinite,
+    ls-eyes-active 6.4s steps(1, end) infinite;
+}
+
+/* Recolor composer stop square to Lantern Spirits amber */
+.surface-composer-card [data-testid="input-cancel-button"] {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+  color: #F59E0B !important;
+  filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.5));
+}
+
+.surface-composer-card [data-testid="input-cancel-button"] svg,
+.surface-composer-card [data-testid="input-cancel-button"] svg rect,
+.surface-composer-card [data-testid="input-cancel-button"] svg path {
+  fill: #F59E0B !important;
+  color: #F59E0B !important;
+}
+
+.surface-composer-card [data-testid="input-cancel-button"] > div,
+.surface-composer-card [data-testid="input-cancel-button"] > span {
+  background-color: #F59E0B !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after,
+  div:has(> .surface-composer-card)::before,
+  div:has(> .surface-composer-card)::after,
+  div:has(> .surface-composer-card) > :first-child::before,
+  div:has(> .surface-composer-card) > :first-child::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}

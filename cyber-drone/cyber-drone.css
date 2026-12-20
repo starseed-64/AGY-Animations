@@ -1,0 +1,372 @@
+/* ==========================================================================
+   Cyber Drone — Antigravity composer pixel mascot animation
+
+   States:
+   - Idle:    hover-drone & holo cube parked softly on the right composer dock
+   - Typing:  lifts smoothly; narrow cyan searchlight beam pivots subtly left/right
+              from a rigidly pinned emitter under the drone
+   - Active:  smooth horizontal patrol with distant horizontal parallax stars
+              (no vertical rain), sleek searchlight cone & fading synthwave sun
+   - Landing: beam fades out; synthwave sun fades softly away; feather-soft
+              touchdown with zero impact or shockwaves
+
+   Requires AGY Powertools: https://github.com/WhiteBr1ck/agy-powertools
+   Repository: https://github.com/starseed-64/AGY-Animations
+   ========================================================================== */
+
+@property --cd-idle   { syntax: "<number>"; inherits: true; initial-value: 1; }
+@property --cd-typing { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --cd-active { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --cd-flight { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+@property --cd-x  { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --cd-y  { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --cd-r  { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --cd-px { syntax: "<number>"; inherits: false; initial-value: 0; }
+
+/* Keep composer card & top queued message above backdrops with visible overflow */
+.surface-composer-card,
+div:has(> .surface-composer-card) > :first-child {
+  position: relative !important;
+  overflow: visible !important;
+  z-index: 2;
+}
+
+div:has(> .surface-composer-card) {
+  position: relative;
+  --cd-idle: 1;
+  --cd-typing: 0;
+  --cd-active: 0;
+  --cd-flight: 0;
+  transition:
+    --cd-idle 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    --cd-typing 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    --cd-active 1.35s cubic-bezier(0.22, 1, 0.36, 1),
+    --cd-flight 1.25s ease-out;
+}
+
+/* --------------------------------------------------------------------------
+   ::before = Synthwave magenta-cyan glow orb
+   ::after  = Retro striped synthwave sunset sun (Active only, smooth fade!)
+   -------------------------------------------------------------------------- */
+div:has(> .surface-composer-card)::before {
+  content: "";
+  position: absolute;
+  right: -135px;
+  bottom: calc(100% - 22px);
+  width: 440px;
+  height: 274px;
+  z-index: 1;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse 46% 46% at 50% 50%, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.5) 45%, rgba(0, 0, 0, 0.12) 74%, transparent 100%);
+  mask-image: radial-gradient(ellipse 46% 46% at 50% 50%, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.5) 45%, rgba(0, 0, 0, 0.12) 74%, transparent 100%);
+  background-repeat: no-repeat;
+  background-image: radial-gradient(circle at 50% 64%, rgba(236, 72, 153, 0.2) 0%, rgba(139, 92, 246, 0.14) 28%, rgba(6, 182, 212, 0.08) 48%, transparent 66%);
+  opacity: 0.42;
+  transition: opacity 1.1s ease;
+}
+
+div:has(> .surface-composer-card)::after {
+  content: "";
+  position: absolute;
+  right: 24px;
+  bottom: calc(100% + 10px);
+  width: 72px;
+  height: 56px;
+  z-index: 1;
+  pointer-events: none;
+  image-rendering: pixelated;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 14' shape-rendering='crispEdges'%3E%3Crect x='5' y='1' width='8' height='2' fill='%23FDE047'/%3E%3Crect x='3' y='3' width='12' height='2' fill='%23FDE047'/%3E%3Crect x='2' y='5' width='14' height='2' fill='%23FB7185'/%3E%3Crect x='2' y='8' width='14' height='1' fill='%23EC4899'/%3E%3Crect x='3' y='10' width='12' height='1' fill='%23EC4899'/%3E%3Crect x='5' y='12' width='8' height='1' fill='%238B5CF6'/%3E%3C/svg%3E");
+  opacity: 0;
+  transform: translateY(8px) scale(0.95);
+  transition:
+    opacity 1.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: cd-sun-breathe 4.4s ease-in-out infinite;
+}
+
+/* Brightness-only breathe so ::after opacity/transform transitions are never interrupted */
+@keyframes cd-sun-breathe {
+  0%, 100% { filter: brightness(0.96); }
+  50%      { filter: brightness(1.12); }
+}
+
+/* --------------------------------------------------------------------------
+   Distant horizontal parallax stars reacting subtly to drone patrol
+   (NO vertical falling rain!)
+   -------------------------------------------------------------------------- */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.15s ease;
+  image-rendering: pixelated;
+  -webkit-mask-image: linear-gradient(to right, transparent 0px, transparent 220px, rgba(0, 0, 0, 0.45) 290px, #000 380px, #000 100%);
+  mask-image: linear-gradient(to right, transparent 0px, transparent 220px, rgba(0, 0, 0, 0.45) 290px, #000 380px, #000 100%);
+  background-repeat: repeat;
+}
+
+body::before {
+  z-index: 9;
+  background-size: 300px 244px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='244' viewBox='0 0 300 244'%3E%3Crect x='46' y='52' width='1.8' height='1.8' fill='%2322D3EE' fill-opacity='0.65'/%3E%3Crect x='114' y='92' width='1.6' height='1.6' fill='%23FFFFFF' fill-opacity='0.6'/%3E%3Crect x='168' y='44' width='2' height='2' fill='%23EC4899' fill-opacity='0.6'/%3E%3Crect x='224' y='118' width='1.8' height='1.8' fill='%23A5F3FC' fill-opacity='0.64'/%3E%3Crect x='276' y='68' width='1.6' height='1.6' fill='%23DDD6FE' fill-opacity='0.58'/%3E%3Crect x='82' y='158' width='1.5' height='1.5' fill='%23F472B6' fill-opacity='0.54'/%3E%3C/svg%3E");
+  transform: translate3d(calc(var(--cd-px) * 1px), 0, 0);
+  animation: cd-far-parallax-a 6.4s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+body::after {
+  z-index: 10;
+  background-size: 340px 244px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='244' viewBox='0 0 340 244'%3E%3Crect x='34' y='74' width='1.4' height='1.4' fill='%23E0F2FE' fill-opacity='0.5'/%3E%3Crect x='138' y='34' width='1.4' height='1.4' fill='%2322D3EE' fill-opacity='0.5'/%3E%3Crect x='198' y='132' width='1.5' height='1.5' fill='%23EC4899' fill-opacity='0.46'/%3E%3Crect x='262' y='88' width='1.4' height='1.4' fill='%23FFFFFF' fill-opacity='0.5'/%3E%3Crect x='314' y='46' width='1.5' height='1.5' fill='%23A5F3FC' fill-opacity='0.46'/%3E%3C/svg%3E");
+  transform: translate3d(calc(var(--cd-px) * 1px), 0, 0);
+  animation: cd-far-parallax-b 6.4s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+body:has(.surface-composer-card [data-testid="input-cancel-button"], [data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"])::before {
+  opacity: 0.56;
+}
+
+body:has(.surface-composer-card [data-testid="input-cancel-button"], [data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"])::after {
+  opacity: 0.38;
+}
+
+@keyframes cd-far-parallax-a {
+  0%   { --cd-px: 0; }
+  25%  { --cd-px: 9; }
+  50%  { --cd-px: 2; }
+  75%  { --cd-px: -7; }
+  100% { --cd-px: 0; }
+}
+
+@keyframes cd-far-parallax-b {
+  0%   { --cd-px: 0; }
+  25%  { --cd-px: 4.5; }
+  50%  { --cd-px: 1; }
+  75%  { --cd-px: -3.5; }
+  100% { --cd-px: 0; }
+}
+
+/* --------------------------------------------------------------------------
+   Shared sprite setup (rides cleanly on top of queued messages too)
+   ::before = Hover-Drone Bot (52x56) + rigidly pinned pivoting scanner beam
+   ::after  = Mini Holo Cube Buddy (31x32) + independent shifting pupil layer
+   -------------------------------------------------------------------------- */
+div:has(> .surface-composer-card) > :first-child::before,
+div:has(> .surface-composer-card) > :first-child::after {
+  content: "";
+  position: absolute;
+  z-index: 8;
+  pointer-events: none;
+  image-rendering: pixelated;
+  backface-visibility: hidden;
+  background-repeat: no-repeat;
+}
+
+div:has(> .surface-composer-card) > :first-child::before {
+  right: 32px; /* 68px canvas centered at right: 66px => 52px drone sits at right: 40px */
+  bottom: calc(100% - 46px);
+  width: 68px;
+  height: 100px;
+  transform-origin: center 28px;
+  translate: 0px 0px;
+  transform:
+    translate3d(calc(var(--cd-x) * 1px), calc(var(--cd-y) * 1px), 0)
+    rotate(calc(var(--cd-r) * 1deg));
+  background-image:
+    /* 1. Retro Synth Hover-Drone Bot (16x16 crisp pixel art) */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='7' y='0' width='2' height='2' fill='%23EC4899'/%3E%3Crect x='7' y='2' width='2' height='2' fill='%2364748B'/%3E%3Crect x='4' y='4' width='8' height='1' fill='%2322D3EE'/%3E%3Crect x='3' y='5' width='10' height='6' fill='%231E293B'/%3E%3Crect x='4' y='5' width='8' height='1' fill='%23334155'/%3E%3Crect x='1' y='6' width='2' height='4' fill='%23EC4899'/%3E%3Crect x='13' y='6' width='2' height='4' fill='%23EC4899'/%3E%3Crect x='0' y='7' width='1' height='2' fill='%23FB7185'/%3E%3Crect x='15' y='7' width='1' height='2' fill='%23FB7185'/%3E%3Crect x='4' y='6' width='8' height='3' fill='%230F172A'/%3E%3Crect x='5' y='7' width='2' height='1' fill='%2322D3EE'/%3E%3Crect x='9' y='7' width='2' height='1' fill='%2322D3EE'/%3E%3Crect x='3' y='10' width='10' height='1' fill='%23334155'/%3E%3Crect x='4' y='11' width='8' height='2' fill='%231E293B'/%3E%3Crect x='5' y='13' width='2' height='2' fill='%2306B6D4'/%3E%3Crect x='9' y='13' width='2' height='2' fill='%2306B6D4'/%3E%3C/svg%3E"),
+    /* 2. Rigidly pinned searchlight scanner beam (rotates around exact emitter center (18, 0)) */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 26' preserveAspectRatio='xMidYMin meet' shape-rendering='crispEdges'%3E%3Cg%3E%3CanimateTransform attributeName='transform' type='rotate' values='-6.5 18 0;6.5 18 0;-6.5 18 0' calcMode='spline' keySplines='0.45 0 0.55 1;0.45 0 0.55 1' dur='2.8s' repeatCount='indefinite'/%3E%3Crect x='15' y='0' width='6' height='3' fill='%23ECFEFF' opacity='0.9'/%3E%3Crect x='13' y='3' width='10' height='4' fill='%2322D3EE' opacity='0.58'/%3E%3Crect x='11' y='7' width='14' height='4' fill='%2306B6D4' opacity='0.4'/%3E%3Crect x='9' y='11' width='18' height='5' fill='%23EC4899' opacity='0.28'/%3E%3Crect x='7' y='16' width='22' height='4' fill='%2322D3EE' opacity='0.18'/%3E%3Crect x='6' y='20' width='24' height='2' fill='%2322D3EE' opacity='0.66'/%3E%3C/g%3E%3C/svg%3E");
+  background-position:
+    center 0px,
+    center 48px;
+  background-size:
+    52px 56px,
+    24px 0px;
+  filter: drop-shadow(0 0 8px rgba(6, 182, 212, 0.34));
+  transition:
+    translate 1.25s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.85s ease,
+    background-size 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: cd-drone-loop 6.4s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+@keyframes cd-drone-loop {
+  0%   { --cd-x: 0;                                --cd-y: 0;                                                                   --cd-r: 0; }
+  25%  { --cd-x: calc(-62 * var(--cd-active));     --cd-y: calc(-1.4 * var(--cd-idle) - 1.8 * var(--cd-typing) - 3 * var(--cd-active)); --cd-r: calc(-4 * var(--cd-active)); }
+  50%  { --cd-x: calc(-14 * var(--cd-active));     --cd-y: calc(-1 * var(--cd-active));                                         --cd-r: calc(3.5 * var(--cd-active)); }
+  75%  { --cd-x: calc(4 * var(--cd-active));       --cd-y: calc(-1.4 * var(--cd-idle) - 1.8 * var(--cd-typing) - 2 * var(--cd-active)); --cd-r: calc(2 * var(--cd-active)); }
+  100% { --cd-x: 0;                                --cd-y: 0;                                                                   --cd-r: 0; }
+}
+
+/* Companion: Mini Holo Cube Buddy + independent shifting pupils */
+div:has(> .surface-composer-card) > :first-child::after {
+  right: 112px;
+  bottom: calc(100% - 2px);
+  width: 31px;
+  height: 32px;
+  transform-origin: center bottom;
+  translate: 0px 0px;
+  transform: translate3d(calc(var(--cd-x) * 1px), calc(var(--cd-y) * 1px), 0);
+  background-position: 0px 0px, center bottom;
+  background-size: 31px 32px, 31px 32px;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='5' y='6' width='2' height='2' fill='%230F172A'/%3E%3Crect x='10' y='6' width='2' height='2' fill='%230F172A'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='3' y='2' width='10' height='1' fill='%23EC4899'/%3E%3Crect x='2' y='3' width='12' height='10' fill='%230891B2'/%3E%3Crect x='3' y='3' width='10' height='9' fill='%2306B6D4'/%3E%3Crect x='3' y='3' width='3' height='2' fill='%23A5F3FC'/%3E%3Crect x='2' y='12' width='12' height='1' fill='%23EC4899'/%3E%3Crect x='2' y='3' width='1' height='9' fill='%2322D3EE'/%3E%3Crect x='13' y='3' width='1' height='9' fill='%238B5CF6'/%3E%3Crect x='4' y='5' width='3' height='4' fill='%23FFFFFF'/%3E%3Crect x='9' y='5' width='3' height='4' fill='%23FFFFFF'/%3E%3C/svg%3E");
+  filter: drop-shadow(0 4px 10px rgba(34, 211, 238, 0.58));
+  transition: translate 1.15s cubic-bezier(0.22, 1, 0.36, 1), filter 0.85s ease;
+  animation:
+    cd-cube-loop 6.4s cubic-bezier(0.37, 0, 0.63, 1) -0.4s infinite,
+    cd-eyes-idle 14s steps(1, end) infinite;
+}
+
+@keyframes cd-cube-loop {
+  0%   { --cd-x: 0;                                --cd-y: 0; }
+  25%  { --cd-x: calc(-50 * var(--cd-active));     --cd-y: calc(-4 * var(--cd-active)); }
+  50%  { --cd-x: calc(-8 * var(--cd-active));      --cd-y: calc(-1 * var(--cd-active)); }
+  75%  { --cd-x: calc(6 * var(--cd-active));       --cd-y: calc(-3 * var(--cd-active)); }
+  100% { --cd-x: 0;                                --cd-y: 0; }
+}
+
+@keyframes cd-eyes-idle {
+  0%, 100% { background-position: 0px 0px, center bottom; }
+  22%      { background-position: -1.4px 0px, center bottom; }
+  27%      { background-position: 0px 0px, center bottom; }
+  52%      { background-position: 1.2px -1.2px, center bottom; }
+  58%      { background-position: 0px 0px, center bottom; }
+  74%      { background-position: -1.2px 1.2px, center bottom; }
+  79%      { background-position: 0px 0px, center bottom; }
+  90%      { background-position: 1.3px 0px, center bottom; }
+  94%      { background-position: 0px 0px, center bottom; }
+}
+
+@keyframes cd-eyes-typing {
+  0%, 100% { background-position: 1.5px -1.3px, center bottom; }
+  50%      { background-position: 1.7px -0.4px, center bottom; }
+}
+
+@keyframes cd-eyes-active {
+  0%, 100% { background-position: 0.8px -0.8px, center bottom; }
+  28%      { background-position: -1px -0.5px, center bottom; }
+  56%      { background-position: 1.2px 0.6px, center bottom; }
+  82%      { background-position: -0.4px -0.8px, center bottom; }
+}
+
+/* --------------------------------------------------------------------------
+   TYPING STATE — lifts smoothly & projects narrow pivoting scanner beam
+   -------------------------------------------------------------------------- */
+body:not(:has([data-testid="input-cancel-button"], [data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"])) div:has(> .surface-composer-card:first-child):has(textarea[placeholder]:not(:placeholder-shown), button[aria-label*="send" i]:not(:disabled), [data-testid*="send" i]:not(:disabled)) {
+  --cd-idle: 0;
+  --cd-typing: 1;
+  --cd-active: 0;
+  --cd-flight: 0;
+  transition:
+    --cd-idle 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    --cd-typing 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    --cd-active 1.35s cubic-bezier(0.22, 1, 0.36, 1),
+    --cd-flight 0.3s ease-out;
+}
+
+body:not(:has([data-testid="input-cancel-button"], [data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"])) div:has(> .surface-composer-card:first-child):has(textarea[placeholder]:not(:placeholder-shown), button[aria-label*="send" i]:not(:disabled), [data-testid*="send" i]:not(:disabled))::before {
+  opacity: 0.68;
+}
+
+body:not(:has([data-testid="input-cancel-button"], [data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"])) div:has(> .surface-composer-card:first-child):has(textarea[placeholder]:not(:placeholder-shown), button[aria-label*="send" i]:not(:disabled), [data-testid*="send" i]:not(:disabled)) > :first-child::before {
+  translate: 0px -11px;
+  background-size: 52px 56px, 34px 25px;
+  filter: drop-shadow(0 5px 12px rgba(34, 211, 238, 0.58));
+}
+
+body:not(:has([data-testid="input-cancel-button"], [data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"])) div:has(> .surface-composer-card:first-child):has(textarea[placeholder]:not(:placeholder-shown), button[aria-label*="send" i]:not(:disabled), [data-testid*="send" i]:not(:disabled)) > :first-child::after {
+  animation:
+    cd-cube-loop 6.4s cubic-bezier(0.37, 0, 0.63, 1) -0.4s infinite,
+    cd-eyes-typing 3.2s steps(1, end) infinite;
+}
+
+/* --------------------------------------------------------------------------
+   ACTIVE STATE — smooth horizontal patrol, narrow search cone & fading sun
+   -------------------------------------------------------------------------- */
+div:has(> .surface-composer-card):has([data-testid="input-cancel-button"]),
+body:has([data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"]) div:has(> .surface-composer-card) {
+  --cd-idle: 0;
+  --cd-typing: 0;
+  --cd-active: 1;
+  --cd-flight: 1;
+  transition:
+    --cd-idle 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    --cd-typing 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    --cd-active 1.35s cubic-bezier(0.22, 1, 0.36, 1),
+    --cd-flight 0s;
+}
+
+div:has(> .surface-composer-card):has([data-testid="input-cancel-button"])::before,
+body:has([data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"]) div:has(> .surface-composer-card)::before {
+  opacity: 0.95;
+  background-image: radial-gradient(circle at 50% 54%, rgba(236, 72, 153, 0.26) 0%, rgba(6, 182, 212, 0.18) 30%, rgba(139, 92, 246, 0.1) 50%, transparent 70%);
+}
+
+/* Synthwave sunset sun fades in smoothly ONLY during Active */
+div:has(> .surface-composer-card):has([data-testid="input-cancel-button"])::after,
+body:has([data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"]) div:has(> .surface-composer-card)::after {
+  opacity: 0.48;
+  transform: translateY(0px) scale(1);
+}
+
+div:has(> .surface-composer-card):has([data-testid="input-cancel-button"]) > :first-child::before,
+body:has([data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"]) div:has(> .surface-composer-card) > :first-child::before {
+  translate: 0px -18px;
+  background-size: 52px 56px, 50px 36px;
+  filter: drop-shadow(0 8px 18px rgba(236, 72, 153, 0.62));
+}
+
+div:has(> .surface-composer-card):has([data-testid="input-cancel-button"]) > :first-child::after,
+body:has([data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"]) div:has(> .surface-composer-card) > :first-child::after {
+  translate: 0px -12px;
+  animation:
+    cd-cube-loop 6.4s cubic-bezier(0.37, 0, 0.63, 1) -0.4s infinite,
+    cd-eyes-active 6.4s steps(1, end) infinite;
+}
+
+/* Recolor composer stop square to Cyber Drone magenta */
+.surface-composer-card [data-testid="input-cancel-button"] {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+  color: #EC4899 !important;
+  filter: drop-shadow(0 0 6px rgba(236, 72, 153, 0.5));
+}
+
+.surface-composer-card [data-testid="input-cancel-button"] svg,
+.surface-composer-card [data-testid="input-cancel-button"] svg rect,
+.surface-composer-card [data-testid="input-cancel-button"] svg path {
+  fill: #EC4899 !important;
+  color: #EC4899 !important;
+}
+
+.surface-composer-card [data-testid="input-cancel-button"] > div,
+.surface-composer-card [data-testid="input-cancel-button"] > span {
+  background-color: #EC4899 !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after,
+  div:has(> .surface-composer-card)::before,
+  div:has(> .surface-composer-card)::after,
+  div:has(> .surface-composer-card) > :first-child::before,
+  div:has(> .surface-composer-card) > :first-child::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
