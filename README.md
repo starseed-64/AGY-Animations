@@ -24,7 +24,7 @@ Pure-CSS composer animations for **Google Antigravity** (4 states: Idle, Typing,
 
 ![Off to the Stars preview](./off-to-the-stars/preview.gif)
 
-Pixel rocket and alien companion that launch into starry flight above your composer and ride on top of queued messages.
+Pixel rocket and alien blasting into orbit.
 
 *(Adapted from **Pixel Mascots** by [@FantasticSkyBaby](https://github.com/FantasticSkyBaby) in [AGY Powertools](https://github.com/WhiteBr1ck/agy-powertools).)*
 
@@ -822,7 +822,7 @@ body:has([data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running
 
 ![Abyssal Dive preview](./abyssal-dive/preview.gif)
 
-Bioluminescent deep-sea jellyfish and coral pufferfish with slow-rising pixel air bubbles and a peaceful manta ray glide.
+Glowing deep-sea jellyfish and coral pufferfish.
 
 File: [`abyssal-dive/abyssal-dive.css`](./abyssal-dive/abyssal-dive.css)
 
@@ -1257,7 +1257,7 @@ body:has([data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running
 
 ![Lantern Spirits preview](./lantern-spirits/preview.gif)
 
-Cozy shrine-night paper sky lantern and soot sprite with distant floating lanterns, sakura petals, and a rising misty Torii gate.
+Floating shrine lantern and soot sprite.
 
 File: [`lantern-spirits/lantern-spirits.css`](./lantern-spirits/lantern-spirits.css)
 
@@ -1645,7 +1645,7 @@ body:has([data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running
 
 ![Spellcaster preview](./spellcaster/preview.gif)
 
-Sentient wizard hat and floating black witch cat casting over a glowing arcane rune circle with spell-teleport sparkles.
+Levitating wizard hat and witch's cat.
 
 File: [`spellcaster/spellcaster.css`](./spellcaster/spellcaster.css)
 
@@ -2074,7 +2074,7 @@ body:has([data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running
 
 ![Cyber Drone preview](./cyber-drone/preview.gif)
 
-Retro synthwave hover-drone and holo cube patrolling with a pivoting searchlight beam, distant parallax stars, and a fading sunset.
+Synthwave scanner drone and holo cube.
 
 File: [`cyber-drone/cyber-drone.css`](./cyber-drone/cyber-drone.css)
 
