@@ -244,109 +244,109 @@ body:has([data-agy-sb-running="true"] [aria-current="page"])::before {
   opacity: 0.51;
 }
 
-/* Irregular sporadic cycle: Saturn drifts, 3 flashing star bursts,
-   and continuous seamless downward-falling corner stars (never moving up) */
+/* Irregular sporadic cycle: Saturn drifts, 3 vertical downward flashing star bursts,
+   and continuous seamless downward-falling corner stars (never diagonal or upward) */
 @keyframes op-planet-drift {
   0% {
     background-size: 0px 0px, 0px 0px, 340px 260px;
-    background-position: 118% 58%, 90% 46%, 0px 0px;
+    background-position: 118% 58%, 80% 40%, 0px 0px;
   }
   5% {
     background-size: 0px 0px, 0px 0px, 340px 260px;
-    background-position: 118% 58%, 90% 46%, 0px 52px;
+    background-position: 118% 58%, 80% 40%, 0px 52px;
   }
-  /* Star #1 appears & glides lower-left, flashes bright & disappears */
+  /* Star #1 appears & moves straight down, flashes bright & disappears */
   7% {
     background-size: 0px 0px, 9px 9px, 340px 260px;
-    background-position: 118% 58%, 90% 46%, 0px 73px;
+    background-position: 118% 58%, 80% 40%, 0px 73px;
   }
   12% {
     background-size: 0px 0px, 10px 10px, 340px 260px;
-    background-position: 118% 58%, 68% 60%, 0px 125px;
+    background-position: 118% 58%, 80% 56%, 0px 125px;
   }
   13.5% {
     background-size: 0px 0px, 26px 26px, 340px 260px;
-    background-position: 118% 58%, 64% 63%, 0px 140px;
+    background-position: 118% 58%, 80% 60%, 0px 140px;
   }
   15% {
     background-size: 0px 0px, 0px 0px, 340px 260px;
-    background-position: 118% 58%, 62% 64%, 0px 156px;
+    background-position: 118% 58%, 80% 63%, 0px 156px;
   }
   26% {
     background-size: 0px 0px, 0px 0px, 340px 260px;
-    background-position: 118% 58%, 62% 64%, 0px 270px;
+    background-position: 118% 58%, 80% 63%, 0px 270px;
   }
   /* Saturn #1 occasionally drifts across upper-right */
   28% {
     background-size: 30px 20px, 0px 0px, 340px 260px;
-    background-position: 118% 54%, 62% 64%, 0px 291px;
+    background-position: 118% 54%, 80% 63%, 0px 291px;
   }
   42% {
     background-size: 30px 20px, 0px 0px, 340px 260px;
-    background-position: -32% 72%, 62% 64%, 0px 437px;
+    background-position: -32% 72%, 80% 63%, 0px 437px;
   }
   43% {
     background-size: 0px 0px, 0px 0px, 340px 260px;
-    background-position: -32% 72%, 74% 38%, 0px 447px;
+    background-position: -32% 72%, 68% 36%, 0px 447px;
   }
   47% {
     background-size: 0px 0px, 0px 0px, 340px 260px;
-    background-position: -32% 72%, 74% 38%, 0px 489px;
+    background-position: -32% 72%, 68% 36%, 0px 489px;
   }
-  /* Star #2 quick high twinkle flash */
+  /* Star #2 quick high twinkle flash moving straight down */
   49% {
     background-size: 0px 0px, 8px 8px, 340px 260px;
-    background-position: -32% 72%, 74% 38%, 0px 510px;
+    background-position: -32% 72%, 68% 36%, 0px 510px;
   }
   53% {
     background-size: 0px 0px, 22px 22px, 340px 260px;
-    background-position: -32% 72%, 62% 48%, 0px 551px;
+    background-position: -32% 72%, 68% 48%, 0px 551px;
   }
   54.5% {
     background-size: 0px 0px, 0px 0px, 340px 260px;
-    background-position: -32% 72%, 82% 84%, 0px 567px;
+    background-position: -32% 72%, 62% 58%, 0px 567px;
   }
   61% {
     background-size: 0px 0px, 0px 0px, 340px 260px;
-    background-position: -32% 72%, 82% 84%, 0px 634px;
+    background-position: -32% 72%, 62% 58%, 0px 634px;
   }
-  /* Star #3 glides up-left, flashes & vanishes */
+  /* Star #3 moves straight down, flashes & vanishes */
   63% {
     background-size: 0px 0px, 8px 8px, 340px 260px;
-    background-position: 116% 84%, 84% 84%, 0px 655px;
+    background-position: 116% 84%, 62% 58%, 0px 655px;
   }
   67.5% {
     background-size: 0px 0px, 10px 10px, 340px 260px;
-    background-position: 116% 84%, 56% 70%, 0px 702px;
+    background-position: 116% 84%, 62% 72%, 0px 702px;
   }
   69% {
     background-size: 0px 0px, 28px 28px, 340px 260px;
-    background-position: 116% 84%, 52% 68%, 0px 718px;
+    background-position: 116% 84%, 62% 76%, 0px 718px;
   }
   70.5% {
     background-size: 0px 0px, 0px 0px, 340px 260px;
-    background-position: 116% 84%, 50% 67%, 0px 733px;
+    background-position: 116% 84%, 62% 79%, 0px 733px;
   }
   80% {
     background-size: 0px 0px, 0px 0px, 340px 260px;
-    background-position: 116% 84%, 50% 67%, 0px 832px;
+    background-position: 116% 84%, 62% 79%, 0px 832px;
   }
   /* Saturn #2 drifts across lower & smaller */
   82% {
     background-size: 24px 16px, 0px 0px, 340px 260px;
-    background-position: 116% 86%, 50% 67%, 0px 853px;
+    background-position: 116% 86%, 62% 79%, 0px 853px;
   }
   91% {
     background-size: 24px 16px, 0px 0px, 340px 260px;
-    background-position: -30% 68%, 50% 67%, 0px 946px;
+    background-position: -30% 68%, 62% 79%, 0px 946px;
   }
   92% {
     background-size: 0px 0px, 0px 0px, 340px 260px;
-    background-position: -30% 68%, 50% 67%, 0px 957px;
+    background-position: -30% 68%, 62% 79%, 0px 957px;
   }
   100% {
     background-size: 0px 0px, 0px 0px, 340px 260px;
-    background-position: -30% 68%, 50% 67%, 0px 1040px;
+    background-position: -30% 68%, 62% 79%, 0px 1040px;
   }
 }
 
@@ -909,6 +909,7 @@ body:has([data-agy-sb-running="true"][aria-current="page"]) div:has(> .surface-c
 body:has([data-agy-sb-running="true"] [aria-current="page"]) div:has(> .surface-composer-card)::before,
 body:has([data-agy-sb-running="true"] [aria-current="page"]) div:has(> .surface-composer-card)::after {
   right: -246px;
+  transition: opacity 0.7s ease 0.2s, right 0s;
 }
 
 div:has(> .surface-composer-card):has([data-testid="input-cancel-button"]) > :first-child::before,
