@@ -210,6 +210,7 @@ body::before {
   background-repeat: no-repeat;
   opacity: 0;
   transition: opacity 0.7s ease-out;
+  animation: op-planet-drift 22s linear infinite;
   -webkit-mask-image:
     linear-gradient(to left, #000 0%, #000 54%, rgba(0, 0, 0, 0.35) 80%, transparent 100%),
     linear-gradient(to top, #000 0%, #000 68%, transparent 100%);
@@ -223,117 +224,129 @@ body::before {
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 12' shape-rendering='crispEdges'%3E%3Crect x='1' y='7' width='4' height='1' fill='%237DD3FC' opacity='0.78'/%3E%3Crect x='13' y='4' width='4' height='1' fill='%237DD3FC' opacity='0.78'/%3E%3Crect x='6' y='2' width='6' height='8' fill='%239B72CB'/%3E%3Crect x='5' y='3' width='8' height='6' fill='%237C5CBF'/%3E%3Crect x='6' y='3' width='5' height='2' fill='%23C084FC'/%3E%3Crect x='5' y='6' width='8' height='1' fill='%23F472B6' opacity='0.6'/%3E%3Crect x='2' y='6' width='14' height='1' fill='%23BAE6FD' opacity='0.82'/%3E%3Crect x='4' y='5' width='4' height='1' fill='%23E0F2FE' opacity='0.65'/%3E%3C/svg%3E"),
     /* 2. Moving pixel star burst (glides, flashes bright, disappears) */
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 11' shape-rendering='crispEdges'%3E%3Crect x='5' y='1' width='1' height='9' fill='%23E0F2FE' opacity='0.85'/%3E%3Crect x='1' y='5' width='9' height='1' fill='%23E0F2FE' opacity='0.85'/%3E%3Crect x='4' y='4' width='3' height='3' fill='%23BAE6FD' opacity='0.9'/%3E%3Crect x='5' y='5' width='1' height='1' fill='%23FFFFFF'/%3E%3Crect x='3' y='3' width='1' height='1' fill='%23DDD6FE' opacity='0.65'/%3E%3Crect x='7' y='3' width='1' height='1' fill='%23DDD6FE' opacity='0.65'/%3E%3Crect x='3' y='7' width='1' height='1' fill='%23DDD6FE' opacity='0.65'/%3E%3Crect x='7' y='7' width='1' height='1' fill='%23DDD6FE' opacity='0.65'/%3E%3C/svg%3E"),
-    /* 3. Subtle deep-space star dots */
-    radial-gradient(1.6px 1.6px at 62% 38%, rgba(224, 242, 254, 0.58), transparent),
-    radial-gradient(1.4px 1.4px at 84% 52%, rgba(221, 214, 254, 0.48), transparent),
-    radial-gradient(1.5px 1.5px at 72% 76%, rgba(167, 243, 208, 0.44), transparent),
-    radial-gradient(1.3px 1.3px at 90% 84%, rgba(255, 255, 255, 0.46), transparent),
-    radial-gradient(1.4px 1.4px at 54% 66%, rgba(251, 207, 232, 0.38), transparent),
-    radial-gradient(1.5px 1.5px at 76% 28%, rgba(186, 230, 253, 0.48), transparent),
-    radial-gradient(1.2px 1.2px at 93% 40%, rgba(255, 255, 255, 0.4), transparent),
-    radial-gradient(1.4px 1.4px at 66% 88%, rgba(221, 214, 254, 0.42), transparent),
-    radial-gradient(1.3px 1.3px at 86% 68%, rgba(253, 230, 138, 0.36), transparent),
-    radial-gradient(1.5px 1.5px at 46% 52%, rgba(224, 242, 254, 0.34), transparent);
+    /* 3. Seamless repeating star-dot tile falling continuously downward */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='260' viewBox='0 0 340 260'%3E%3Ccircle cx='160' cy='42' r='0.8' fill='%23E0F2FE' fill-opacity='0.52'/%3E%3Ccircle cx='212' cy='96' r='0.95' fill='%23DDD6FE' fill-opacity='0.54'/%3E%3Ccircle cx='262' cy='32' r='0.75' fill='%23BAE6FD' fill-opacity='0.5'/%3E%3Ccircle cx='316' cy='78' r='0.9' fill='%23FFFFFF' fill-opacity='0.48'/%3E%3Ccircle cx='186' cy='158' r='0.8' fill='%23FBCFE8' fill-opacity='0.44'/%3E%3Ccircle cx='244' cy='188' r='0.95' fill='%23A7F3D0' fill-opacity='0.48'/%3E%3Ccircle cx='294' cy='144' r='0.75' fill='%23FDE68A' fill-opacity='0.42'/%3E%3Ccircle cx='324' cy='218' r='0.9' fill='%23FFFFFF' fill-opacity='0.48'/%3E%3Ccircle cx='216' cy='238' r='0.75' fill='%23E0F2FE' fill-opacity='0.45'/%3E%3Ccircle cx='278' cy='232' r='0.85' fill='%23DDD6FE' fill-opacity='0.44'/%3E%3C/svg%3E");
+  background-repeat: no-repeat, no-repeat, repeat-y;
   background-size:
     0px 0px,
     0px 0px,
-    100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%,
-    100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+    340px 260px;
   background-position:
     115% 62%,
     110% 80%,
-    0 0, 0 0, 0 0, 0 0, 0 0,
-    0 0, 0 0, 0 0, 0 0, 0 0;
+    0px 0px;
 }
 
 body:has(.surface-composer-card [data-testid="input-cancel-button"])::before,
 body:has(.surface-composer-card button[aria-label*="stop" i]:not(:disabled))::before,
 body:has([data-agy-sb-running="true"][aria-current="page"])::before,
 body:has([data-agy-sb-running="true"] [aria-current="page"])::before {
-  opacity: 0.78;
-  animation: op-planet-drift 39s linear infinite;
+  opacity: 0.51;
 }
 
-/* Irregular sporadic cycle: long quiet stretches between random-feeling Saturn drifts,
-   3 flashing star bursts, and subtle vertical drift on the 10 background star dots */
+/* Irregular sporadic cycle: Saturn drifts, 3 flashing star bursts,
+   and continuous seamless downward-falling corner stars (never moving up) */
 @keyframes op-planet-drift {
-  /* Quiet opening */
-  0%, 5% {
-    background-size: 0px 0px, 0px 0px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
-    background-position: 118% 58%, 90% 46%, 0 0px, 0 0px, 0 0px, 0 0px, 0 0px, 0 0px, 0 0px, 0 0px, 0 0px, 0 0px;
+  0% {
+    background-size: 0px 0px, 0px 0px, 340px 260px;
+    background-position: 118% 58%, 90% 46%, 0px 0px;
+  }
+  5% {
+    background-size: 0px 0px, 0px 0px, 340px 260px;
+    background-position: 118% 58%, 90% 46%, 0px 52px;
   }
   /* Star #1 appears & glides lower-left, flashes bright & disappears */
   7% {
-    background-size: 0px 0px, 9px 9px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
-    background-position: 118% 58%, 90% 46%, 0 3px, 0 5px, 0 2px, 0 6px, 0 4px, 0 2px, 0 5px, 0 3px, 0 4px, 0 6px;
+    background-size: 0px 0px, 9px 9px, 340px 260px;
+    background-position: 118% 58%, 90% 46%, 0px 73px;
   }
   12% {
-    background-size: 0px 0px, 10px 10px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
-    background-position: 118% 58%, 68% 60%, 0 8px, 0 11px, 0 6px, 0 13px, 0 9px, 0 5px, 0 12px, 0 7px, 0 10px, 0 14px;
+    background-size: 0px 0px, 10px 10px, 340px 260px;
+    background-position: 118% 58%, 68% 60%, 0px 125px;
   }
   13.5% {
-    background-size: 0px 0px, 26px 26px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
-    background-position: 118% 58%, 64% 63%, 0 10px, 0 13px, 0 8px, 0 15px, 0 11px, 0 6px, 0 14px, 0 9px, 0 12px, 0 16px;
+    background-size: 0px 0px, 26px 26px, 340px 260px;
+    background-position: 118% 58%, 64% 63%, 0px 140px;
   }
-  15%, 26% {
-    background-size: 0px 0px, 0px 0px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
-    background-position: 118% 58%, 62% 64%, 0 16px, 0 20px, 0 12px, 0 22px, 0 15px, 0 11px, 0 21px, 0 14px, 0 18px, 0 24px;
+  15% {
+    background-size: 0px 0px, 0px 0px, 340px 260px;
+    background-position: 118% 58%, 62% 64%, 0px 156px;
+  }
+  26% {
+    background-size: 0px 0px, 0px 0px, 340px 260px;
+    background-position: 118% 58%, 62% 64%, 0px 270px;
   }
   /* Saturn #1 occasionally drifts across upper-right */
   28% {
-    background-size: 30px 20px, 0px 0px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
-    background-position: 118% 54%, 62% 64%, 0 18px, 0 22px, 0 14px, 0 24px, 0 17px, 0 13px, 0 23px, 0 16px, 0 20px, 0 26px;
+    background-size: 30px 20px, 0px 0px, 340px 260px;
+    background-position: 118% 54%, 62% 64%, 0px 291px;
   }
   42% {
-    background-size: 30px 20px, 0px 0px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
-    background-position: -32% 72%, 62% 64%, 0 26px, 0 30px, 0 20px, 0 32px, 0 22px, 0 18px, 0 28px, 0 21px, 0 26px, 0 34px;
+    background-size: 30px 20px, 0px 0px, 340px 260px;
+    background-position: -32% 72%, 62% 64%, 0px 437px;
   }
-  43%, 47% {
-    background-size: 0px 0px, 0px 0px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
-    background-position: -32% 72%, 74% 38%, 0 28px, 0 31px, 0 21px, 0 30px, 0 20px, 0 20px, 0 26px, 0 22px, 0 24px, 0 32px;
+  43% {
+    background-size: 0px 0px, 0px 0px, 340px 260px;
+    background-position: -32% 72%, 74% 38%, 0px 447px;
+  }
+  47% {
+    background-size: 0px 0px, 0px 0px, 340px 260px;
+    background-position: -32% 72%, 74% 38%, 0px 489px;
   }
   /* Star #2 quick high twinkle flash */
   49% {
-    background-size: 0px 0px, 8px 8px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
-    background-position: -32% 72%, 74% 38%, 0 26px, 0 29px, 0 19px, 0 28px, 0 19px, 0 18px, 0 24px, 0 20px, 0 22px, 0 30px;
+    background-size: 0px 0px, 8px 8px, 340px 260px;
+    background-position: -32% 72%, 74% 38%, 0px 510px;
   }
   53% {
-    background-size: 0px 0px, 22px 22px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
-    background-position: -32% 72%, 62% 48%, 0 23px, 0 26px, 0 16px, 0 24px, 0 16px, 0 15px, 0 21px, 0 17px, 0 19px, 0 27px;
+    background-size: 0px 0px, 22px 22px, 340px 260px;
+    background-position: -32% 72%, 62% 48%, 0px 551px;
   }
-  54.5%, 61% {
-    background-size: 0px 0px, 0px 0px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
-    background-position: -32% 72%, 82% 84%, 0 18px, 0 20px, 0 13px, 0 19px, 0 13px, 0 12px, 0 17px, 0 14px, 0 15px, 0 21px;
+  54.5% {
+    background-size: 0px 0px, 0px 0px, 340px 260px;
+    background-position: -32% 72%, 82% 84%, 0px 567px;
+  }
+  61% {
+    background-size: 0px 0px, 0px 0px, 340px 260px;
+    background-position: -32% 72%, 82% 84%, 0px 634px;
   }
   /* Star #3 glides up-left, flashes & vanishes */
   63% {
-    background-size: 0px 0px, 8px 8px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
-    background-position: 116% 84%, 84% 84%, 0 16px, 0 18px, 0 11px, 0 17px, 0 11px, 0 10px, 0 15px, 0 12px, 0 13px, 0 19px;
+    background-size: 0px 0px, 8px 8px, 340px 260px;
+    background-position: 116% 84%, 84% 84%, 0px 655px;
   }
   67.5% {
-    background-size: 0px 0px, 10px 10px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
-    background-position: 116% 84%, 56% 70%, 0 13px, 0 15px, 0 9px, 0 14px, 0 9px, 0 8px, 0 12px, 0 10px, 0 11px, 0 16px;
+    background-size: 0px 0px, 10px 10px, 340px 260px;
+    background-position: 116% 84%, 56% 70%, 0px 702px;
   }
   69% {
-    background-size: 0px 0px, 28px 28px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
-    background-position: 116% 84%, 52% 68%, 0 11px, 0 13px, 0 8px, 0 12px, 0 8px, 0 7px, 0 11px, 0 9px, 0 10px, 0 14px;
+    background-size: 0px 0px, 28px 28px, 340px 260px;
+    background-position: 116% 84%, 52% 68%, 0px 718px;
   }
-  70.5%, 80% {
-    background-size: 0px 0px, 0px 0px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
-    background-position: 116% 84%, 50% 67%, 0 7px, 0 8px, 0 5px, 0 8px, 0 5px, 0 5px, 0 7px, 0 6px, 0 6px, 0 9px;
+  70.5% {
+    background-size: 0px 0px, 0px 0px, 340px 260px;
+    background-position: 116% 84%, 50% 67%, 0px 733px;
+  }
+  80% {
+    background-size: 0px 0px, 0px 0px, 340px 260px;
+    background-position: 116% 84%, 50% 67%, 0px 832px;
   }
   /* Saturn #2 drifts across lower & smaller */
   82% {
-    background-size: 24px 16px, 0px 0px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
-    background-position: 116% 86%, 50% 67%, 0 5px, 0 6px, 0 4px, 0 6px, 0 4px, 0 4px, 0 5px, 0 4px, 0 5px, 0 7px;
+    background-size: 24px 16px, 0px 0px, 340px 260px;
+    background-position: 116% 86%, 50% 67%, 0px 853px;
   }
   91% {
-    background-size: 24px 16px, 0px 0px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
-    background-position: -30% 68%, 50% 67%, 0 2px, 0 2px, 0 1px, 0 2px, 0 1px, 0 1px, 0 2px, 0 1px, 0 2px, 0 3px;
+    background-size: 24px 16px, 0px 0px, 340px 260px;
+    background-position: -30% 68%, 50% 67%, 0px 946px;
   }
-  92%, 100% {
-    background-size: 0px 0px, 0px 0px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
-    background-position: -30% 68%, 50% 67%, 0 0px, 0 0px, 0 0px, 0 0px, 0 0px, 0 0px, 0 0px, 0 0px, 0 0px, 0 0px;
+  92% {
+    background-size: 0px 0px, 0px 0px, 340px 260px;
+    background-position: -30% 68%, 50% 67%, 0px 957px;
+  }
+  100% {
+    background-size: 0px 0px, 0px 0px, 340px 260px;
+    background-position: -30% 68%, 50% 67%, 0px 1040px;
   }
 }
 
