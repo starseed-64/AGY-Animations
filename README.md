@@ -15,6 +15,7 @@ A collection of pure-CSS UI animations and custom themes for **Google Antigravit
 - [4. Spellcaster](#4-spellcaster)
 - [5. Cyber Drone](#5-cyber-drone)
 
+
 ### 1. Off to the Stars
 
 ![Off to the Stars preview](./off-to-the-stars/preview.gif)
@@ -838,6 +839,7 @@ body:has([data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running
 </details>
 ---
 
+
 ### 2. Abyssal Dive
 
 ![Abyssal Dive preview](./abyssal-dive/preview.gif)
@@ -1291,6 +1293,7 @@ body:has([data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running
 
 ---
 
+
 ### 3. Lantern Spirits
 
 ![Lantern Spirits preview](./lantern-spirits/preview.gif)
@@ -1696,6 +1699,7 @@ body:has([data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running
 </details>
 
 ---
+
 
 ### 4. Spellcaster
 
@@ -2143,6 +2147,7 @@ body:has([data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running
 </details>
 
 ---
+
 
 ### 5. Cyber Drone
 
