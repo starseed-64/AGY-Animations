@@ -62,7 +62,7 @@ div:has(> .surface-composer-card)::before {
     radial-gradient(1.3px 1.3px at 22% 52%, rgba(251, 207, 232, 0.34), transparent),
     radial-gradient(1.4px 1.4px at 70% 48%, rgba(186, 230, 253, 0.4), transparent);
   opacity: 0.48;
-  transition: opacity 0.7s ease 0.2s, right 0.48s cubic-bezier(0.37, 0, 0.63, 1);
+  transition: opacity 0.7s ease 0.2s;
 }
 
 div:has(> .surface-composer-card):has([data-testid="input-cancel-button"])::before,
@@ -99,7 +99,7 @@ div:has(> .surface-composer-card)::after {
   mask-image: radial-gradient(ellipse 46% 46% at 50% 50%, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.5) 45%, rgba(0, 0, 0, 0.12) 74%, transparent 100%);
   background-repeat: no-repeat;
   opacity: 0;
-  transition: opacity 0.7s ease 0.2s, right 0.48s cubic-bezier(0.37, 0, 0.63, 1);
+  transition: opacity 0.7s ease 0.2s;
 }
 
 div:has(> .surface-composer-card):has([data-testid="input-cancel-button"])::after,
@@ -652,18 +652,12 @@ body:not(:has([data-testid="input-cancel-button"], [data-agy-sb-running="true"][
   transition: --op-flight 0.3s ease-out;
 }
 
-/* Beat 2: shortly after lifting straight up, smoothly correct +5px right mid-air! */
 body:not(:has([data-testid="input-cancel-button"], [data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"])) div:has(> .surface-composer-card:first-child):has(textarea[placeholder]:not(:placeholder-shown), button[aria-label*="send" i]:not(:disabled), [data-testid*="send" i]:not(:disabled))::before {
-  right: -246px;
   opacity: 0.72;
-  transition: opacity 0.55s ease, right 0.95s cubic-bezier(0.37, 0, 0.63, 1) 0.18s;
+  transition: opacity 0.55s ease;
 }
 
-body:not(:has([data-testid="input-cancel-button"], [data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"])) div:has(> .surface-composer-card:first-child):has(textarea[placeholder]:not(:placeholder-shown), button[aria-label*="send" i]:not(:disabled), [data-testid*="send" i]:not(:disabled))::after {
-  right: -246px;
-  transition: opacity 0.5s ease, right 0.95s cubic-bezier(0.37, 0, 0.63, 1) 0.18s;
-}
-
+/* Beat 2: shortly after lifting straight up, smoothly correct +5px right mid-air! */
 body:not(:has([data-testid="input-cancel-button"], [data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"])) div:has(> .surface-composer-card:first-child):has(textarea[placeholder]:not(:placeholder-shown), button[aria-label*="send" i]:not(:disabled), [data-testid*="send" i]:not(:disabled)) > :first-child::before {
   right: -69px;
   translate: 0px -19.5px;
