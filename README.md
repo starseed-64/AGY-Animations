@@ -119,9 +119,7 @@ div:has(> .surface-composer-card)::before {
 }
 
 div:has(> .surface-composer-card):has([data-testid="input-cancel-button"])::before,
-div:has(> .surface-composer-card):has(button[aria-label*="stop" i]:not(:disabled))::before,
-body:has([data-agy-sb-running="true"][aria-current="page"]) div:has(> .surface-composer-card)::before,
-body:has([data-agy-sb-running="true"] [aria-current="page"]) div:has(> .surface-composer-card)::before {
+body:has([data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"]) div:has(> .surface-composer-card)::before {
   opacity: 0.98;
   background-image:
     /* Glowing orb using outline neon-blue -> violet -> magenta (flying, -20%) */
@@ -158,9 +156,7 @@ div:has(> .surface-composer-card)::after {
 }
 
 div:has(> .surface-composer-card):has([data-testid="input-cancel-button"])::after,
-div:has(> .surface-composer-card):has(button[aria-label*="stop" i]:not(:disabled))::after,
-body:has([data-agy-sb-running="true"][aria-current="page"]) div:has(> .surface-composer-card)::after,
-body:has([data-agy-sb-running="true"] [aria-current="page"]) div:has(> .surface-composer-card)::after {
+body:has([data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"]) div:has(> .surface-composer-card)::after {
   opacity: 0.92;
   background-image:
     linear-gradient(to bottom, transparent, rgba(125, 211, 252, 0.24) 36%, rgba(224, 242, 254, 0.68) 80%, rgba(255, 255, 255, 0.95)),
@@ -241,10 +237,7 @@ body::after {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='360' viewBox='0 0 420 360'%3E%3Ccircle cx='38' cy='44' r='1.1' fill='%23E2E8F0' fill-opacity='0.22'/%3E%3Ccircle cx='124' cy='18' r='0.9' fill='%23BAE6FD' fill-opacity='0.2'/%3E%3Ccircle cx='212' cy='96' r='1.2' fill='%23FFFFFF' fill-opacity='0.18'/%3E%3Ccircle cx='318' cy='52' r='1' fill='%23DDD6FE' fill-opacity='0.2'/%3E%3Ccircle cx='388' cy='128' r='0.9' fill='%23A7F3D0' fill-opacity='0.16'/%3E%3Ccircle cx='72' cy='192' r='1' fill='%23FFFFFF' fill-opacity='0.16'/%3E%3Ccircle cx='168' cy='164' r='1.3' fill='%23BAE6FD' fill-opacity='0.16'/%3E%3Ccircle cx='264' cy='218' r='0.9' fill='%23E2E8F0' fill-opacity='0.2'/%3E%3Ccircle cx='356' cy='248' r='1.1' fill='%23FBCFE8' fill-opacity='0.14'/%3E%3Ccircle cx='96' cy='312' r='1' fill='%23DDD6FE' fill-opacity='0.18'/%3E%3Ccircle cx='242' cy='336' r='1.1' fill='%23FFFFFF' fill-opacity='0.18'/%3E%3Ccircle cx='402' cy='302' r='0.9' fill='%23BAE6FD' fill-opacity='0.16'/%3E%3Crect x='146' y='262' width='1' height='10' rx='0.5' fill='%23E0F2FE' fill-opacity='0.14'/%3E%3Crect x='338' y='138' width='1' height='12' rx='0.5' fill='%23DDD6FE' fill-opacity='0.12'/%3E%3Crect x='54' y='118' width='1' height='8' rx='0.5' fill='%23FFFFFF' fill-opacity='0.12'/%3E%3C/svg%3E");
 }
 
-body:has(.surface-composer-card [data-testid="input-cancel-button"])::after,
-body:has(.surface-composer-card button[aria-label*="stop" i]:not(:disabled))::after,
-body:has([data-agy-sb-running="true"][aria-current="page"])::after,
-body:has([data-agy-sb-running="true"] [aria-current="page"])::after {
+body:has(.surface-composer-card [data-testid="input-cancel-button"], [data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"])::after {
   opacity: 1;
   animation: op-global-particles 2.8s linear infinite;
 }
@@ -260,10 +253,9 @@ body::before {
   z-index: 9;
   pointer-events: none;
   image-rendering: pixelated;
-  background-repeat: no-repeat;
   opacity: 0;
   transition: opacity 0.7s ease-out;
-  animation: op-planet-drift 22s linear infinite;
+  animation: op-planet-drift 22s linear infinite paused;
   -webkit-mask-image:
     linear-gradient(to left, #000 0%, #000 54%, rgba(0, 0, 0, 0.35) 80%, transparent 100%),
     linear-gradient(to top, #000 0%, #000 68%, transparent 100%);
@@ -290,116 +282,114 @@ body::before {
     0px 0px;
 }
 
-body:has(.surface-composer-card [data-testid="input-cancel-button"])::before,
-body:has(.surface-composer-card button[aria-label*="stop" i]:not(:disabled))::before,
-body:has([data-agy-sb-running="true"][aria-current="page"])::before,
-body:has([data-agy-sb-running="true"] [aria-current="page"])::before {
+body:has(.surface-composer-card [data-testid="input-cancel-button"], [data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"])::before {
   opacity: 0.51;
+  animation-play-state: running;
 }
 
-/* Irregular sporadic cycle: Saturn drifts, 3 flashing star bursts,
-   and continuous seamless downward-falling corner stars (never moving up) */
+/* Irregular sporadic cycle: Saturn drifts, 3 vertical downward flashing star bursts,
+   and continuous seamless downward-falling corner stars (never diagonal or upward) */
 @keyframes op-planet-drift {
   0% {
     background-size: 0px 0px, 0px 0px, 340px 260px;
-    background-position: 118% 58%, 90% 46%, 0px 0px;
+    background-position: 118% 58%, 80% 40%, 0px 0px;
   }
   5% {
     background-size: 0px 0px, 0px 0px, 340px 260px;
-    background-position: 118% 58%, 90% 46%, 0px 52px;
+    background-position: 118% 58%, 80% 40%, 0px 52px;
   }
-  /* Star #1 appears & glides lower-left, flashes bright & disappears */
+  /* Star #1 appears & moves straight down, flashes bright & disappears */
   7% {
     background-size: 0px 0px, 9px 9px, 340px 260px;
-    background-position: 118% 58%, 90% 46%, 0px 73px;
+    background-position: 118% 58%, 80% 40%, 0px 73px;
   }
   12% {
     background-size: 0px 0px, 10px 10px, 340px 260px;
-    background-position: 118% 58%, 68% 60%, 0px 125px;
+    background-position: 118% 58%, 80% 56%, 0px 125px;
   }
   13.5% {
     background-size: 0px 0px, 26px 26px, 340px 260px;
-    background-position: 118% 58%, 64% 63%, 0px 140px;
+    background-position: 118% 58%, 80% 60%, 0px 140px;
   }
   15% {
     background-size: 0px 0px, 0px 0px, 340px 260px;
-    background-position: 118% 58%, 62% 64%, 0px 156px;
+    background-position: 118% 58%, 80% 63%, 0px 156px;
   }
   26% {
     background-size: 0px 0px, 0px 0px, 340px 260px;
-    background-position: 118% 58%, 62% 64%, 0px 270px;
+    background-position: 118% 58%, 80% 63%, 0px 270px;
   }
   /* Saturn #1 occasionally drifts across upper-right */
   28% {
     background-size: 30px 20px, 0px 0px, 340px 260px;
-    background-position: 118% 54%, 62% 64%, 0px 291px;
+    background-position: 118% 54%, 80% 63%, 0px 291px;
   }
   42% {
     background-size: 30px 20px, 0px 0px, 340px 260px;
-    background-position: -32% 72%, 62% 64%, 0px 437px;
+    background-position: -32% 72%, 80% 63%, 0px 437px;
   }
   43% {
     background-size: 0px 0px, 0px 0px, 340px 260px;
-    background-position: -32% 72%, 74% 38%, 0px 447px;
+    background-position: -32% 72%, 68% 36%, 0px 447px;
   }
   47% {
     background-size: 0px 0px, 0px 0px, 340px 260px;
-    background-position: -32% 72%, 74% 38%, 0px 489px;
+    background-position: -32% 72%, 68% 36%, 0px 489px;
   }
-  /* Star #2 quick high twinkle flash */
+  /* Star #2 quick high twinkle flash moving straight down */
   49% {
     background-size: 0px 0px, 8px 8px, 340px 260px;
-    background-position: -32% 72%, 74% 38%, 0px 510px;
+    background-position: -32% 72%, 68% 36%, 0px 510px;
   }
   53% {
     background-size: 0px 0px, 22px 22px, 340px 260px;
-    background-position: -32% 72%, 62% 48%, 0px 551px;
+    background-position: -32% 72%, 68% 48%, 0px 551px;
   }
   54.5% {
     background-size: 0px 0px, 0px 0px, 340px 260px;
-    background-position: -32% 72%, 82% 84%, 0px 567px;
+    background-position: -32% 72%, 62% 58%, 0px 567px;
   }
   61% {
     background-size: 0px 0px, 0px 0px, 340px 260px;
-    background-position: -32% 72%, 82% 84%, 0px 634px;
+    background-position: -32% 72%, 62% 58%, 0px 634px;
   }
-  /* Star #3 glides up-left, flashes & vanishes */
+  /* Star #3 moves straight down, flashes & vanishes */
   63% {
     background-size: 0px 0px, 8px 8px, 340px 260px;
-    background-position: 116% 84%, 84% 84%, 0px 655px;
+    background-position: 116% 84%, 62% 58%, 0px 655px;
   }
   67.5% {
     background-size: 0px 0px, 10px 10px, 340px 260px;
-    background-position: 116% 84%, 56% 70%, 0px 702px;
+    background-position: 116% 84%, 62% 72%, 0px 702px;
   }
   69% {
     background-size: 0px 0px, 28px 28px, 340px 260px;
-    background-position: 116% 84%, 52% 68%, 0px 718px;
+    background-position: 116% 84%, 62% 76%, 0px 718px;
   }
   70.5% {
     background-size: 0px 0px, 0px 0px, 340px 260px;
-    background-position: 116% 84%, 50% 67%, 0px 733px;
+    background-position: 116% 84%, 62% 79%, 0px 733px;
   }
   80% {
     background-size: 0px 0px, 0px 0px, 340px 260px;
-    background-position: 116% 84%, 50% 67%, 0px 832px;
+    background-position: 116% 84%, 62% 79%, 0px 832px;
   }
   /* Saturn #2 drifts across lower & smaller */
   82% {
     background-size: 24px 16px, 0px 0px, 340px 260px;
-    background-position: 116% 86%, 50% 67%, 0px 853px;
+    background-position: 116% 86%, 62% 79%, 0px 853px;
   }
   91% {
     background-size: 24px 16px, 0px 0px, 340px 260px;
-    background-position: -30% 68%, 50% 67%, 0px 946px;
+    background-position: -30% 68%, 62% 79%, 0px 946px;
   }
   92% {
     background-size: 0px 0px, 0px 0px, 340px 260px;
-    background-position: -30% 68%, 50% 67%, 0px 957px;
+    background-position: -30% 68%, 62% 79%, 0px 957px;
   }
   100% {
     background-size: 0px 0px, 0px 0px, 340px 260px;
-    background-position: -30% 68%, 50% 67%, 0px 1040px;
+    background-position: -30% 68%, 62% 79%, 0px 1040px;
   }
 }
 
@@ -434,7 +424,6 @@ div:has(> .surface-composer-card) > :first-child::after {
   pointer-events: none;
   image-rendering: pixelated;
   backface-visibility: hidden;
-  will-change: translate, rotate, scale, filter;
   background-repeat: no-repeat;
   transition: right 0.42s cubic-bezier(0.25, 0.85, 0.35, 1);
 }
@@ -452,24 +441,20 @@ div:has(> .surface-composer-card) > :first-child::before {
   scale: 1 1;
   rotate: 0deg;
   background-image:
-    /* 1. Rocket eyes overlay (open in idle/typing, blinks periodically, pinches on full blast) */
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3C/svg%3E"),
-    /* 2. Rocket (Gemini) */
+    /* 1. Rocket (Gemini) */
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='7' y='0' width='2' height='2' fill='%23FFFFFF'/%3E%3Crect x='6' y='2' width='4' height='2' fill='%235CC6FC'/%3E%3Crect x='5' y='4' width='6' height='1' fill='%234285F4'/%3E%3Crect x='3' y='5' width='10' height='1' fill='%234285F4'/%3E%3Crect x='1' y='6' width='14' height='2' fill='%235CC6FC'/%3E%3Crect x='0' y='7' width='16' height='1' fill='%239B72CB'/%3E%3Crect x='3' y='8' width='10' height='2' fill='%234285F4'/%3E%3Crect x='5' y='10' width='6' height='2' fill='%239B72CB'/%3E%3Crect x='6' y='12' width='4' height='1' fill='%23C084FC'/%3E%3Crect x='7' y='13' width='2' height='1' fill='%23F472B6'/%3E%3Crect x='6' y='6' width='1' height='2' fill='%230F172A'/%3E%3Crect x='9' y='6' width='1' height='2' fill='%230F172A'/%3E%3Crect x='7' y='5' width='2' height='1' fill='%23FFFFFF'/%3E%3Crect x='5' y='14' width='2' height='2' fill='%237C5CBF'/%3E%3Crect x='9' y='14' width='2' height='2' fill='%237C5CBF'/%3E%3C/svg%3E"),
-    /* 3. Soft ion plasma plume */
+    /* 2. Soft ion plasma plume */
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 22' shape-rendering='crispEdges'%3E%3Crect x='2' y='0' width='8' height='3' fill='%235CC6FC'/%3E%3Crect x='3' y='0' width='6' height='5' fill='%23FFFFFF'/%3E%3Crect x='1' y='2' width='2' height='4' fill='%23A855F7'/%3E%3Crect x='9' y='2' width='2' height='4' fill='%23A855F7'/%3E%3Crect x='3' y='5' width='6' height='5' fill='%2338BDF8'/%3E%3Crect x='4' y='4' width='4' height='6' fill='%23FDE047'/%3E%3Crect x='4' y='10' width='4' height='4' fill='%23F472B6' opacity='0.88'/%3E%3Crect x='5' y='8' width='2' height='7' fill='%23FFFFFF'/%3E%3Crect x='5' y='14' width='2' height='4' fill='%23A855F7' opacity='0.72'/%3E%3Crect x='5' y='18' width='2' height='3' fill='%2338BDF8' opacity='0.4'/%3E%3C/svg%3E"),
-    /* 4. Landing dust LEFT (only visible while --op-flight transitions 1 -> 0) */
+    /* 3. Landing dust LEFT (only visible while --op-flight transitions 1 -> 0) */
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 10' shape-rendering='crispEdges' opacity='0.78'%3E%3Crect x='8' y='2' width='5' height='4' fill='%23E2E8F0'/%3E%3Crect x='4' y='4' width='6' height='4' fill='%23CBD5E1'/%3E%3Crect x='10' y='4' width='7' height='4' fill='%23F8FAFC'/%3E%3Crect x='1' y='6' width='5' height='3' fill='%2394A3B8'/%3E%3Crect x='6' y='7' width='9' height='2' fill='%23E2E8F0'/%3E%3C/svg%3E"),
-    /* 5. Landing dust RIGHT (only visible while --op-flight transitions 1 -> 0) */
+    /* 4. Landing dust RIGHT (only visible while --op-flight transitions 1 -> 0) */
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 10' shape-rendering='crispEdges' opacity='0.78'%3E%3Crect x='5' y='2' width='5' height='4' fill='%23E2E8F0'/%3E%3Crect x='8' y='4' width='6' height='4' fill='%23CBD5E1'/%3E%3Crect x='1' y='4' width='7' height='4' fill='%23F8FAFC'/%3E%3Crect x='12' y='6' width='5' height='3' fill='%2394A3B8'/%3E%3Crect x='3' y='7' width='9' height='2' fill='%23E2E8F0'/%3E%3C/svg%3E");
   background-position:
-    center 0px,
     center 0px,
     center 52px,
     calc(30px + var(--op-dust-fade) * 20px) 35px,
     calc(116px - var(--op-dust-fade) * 20px) 35px;
   background-size:
-    52px 56px,
     52px 56px,
     0px 0px,
     calc(30px * var(--op-dust)) calc(15px * var(--op-dust)),
@@ -493,6 +478,7 @@ div:has(> .surface-composer-card) > :first-child::after {
   width: 31px;
   height: 32px;
   transform-origin: center bottom;
+  will-change: transform;
   background-position:
     -1px 1px,
     center bottom;
@@ -522,140 +508,6 @@ div:has(> .surface-composer-card) > :first-child::after {
 }
 
 /* ==========================================================================
-   LANDING ANIMATIONS — NO BOUNCE, COMPACT FLAT DUST FADING SLOWLY IN PLACE
-   ========================================================================== */
-/* F2: Gravity Drop & Hydraulic Settle starting from exact full-flight altitude (-42px)
-   Hits rim at 56% of 1.15s = 644ms (exact moment dust pops at 31% of 2.1s = 651ms!) */
-@keyframes op-rocket-land-pos {
-  0% {
-    translate: 0px -42px;
-    animation-timing-function: ease-out;
-  }
-  /* Brief throttle-cut poise at full-flight height */
-  18% {
-    translate: 0px -43px;
-    animation-timing-function: cubic-bezier(0.55, 0.04, 0.9, 0.45);
-  }
-  /* Gravity-accelerated drop straight onto rim */
-  56% {
-    translate: 0px 1.2px;
-    animation-timing-function: cubic-bezier(0.22, 0.85, 0.36, 1);
-  }
-  /* Slow damped hydraulic settle (zero bounce) */
-  80% {
-    translate: 0px -0.4px;
-    animation-timing-function: ease-out;
-  }
-  100% {
-    translate: 0px 0px;
-  }
-}
-
-@keyframes op-rocket-land-scale {
-  0%   { scale: 0.945 1.065; rotate: 0deg; animation-timing-function: ease-out; }
-  18%  { scale: 1 1; rotate: 1.2deg; animation-timing-function: cubic-bezier(0.55, 0.04, 0.9, 0.45); }
-  56%  { scale: 1.1 0.9; rotate: -0.4deg; animation-timing-function: cubic-bezier(0.22, 0.85, 0.36, 1); }
-  80%  { scale: 0.99 1.01; rotate: 0.15deg; animation-timing-function: ease-out; }
-  100% { scale: 1 1; rotate: 0deg; }
-}
-
-@keyframes op-rocket-land-glow {
-  0%   { filter: drop-shadow(0 12px 14px rgba(56, 189, 248, 0.58)); }
-  20%  { filter: drop-shadow(0 4px 8px rgba(92, 198, 252, 0.38)); }
-  56%  { filter: drop-shadow(0 4px 14px rgba(226, 232, 240, 0.5)); }
-  100% { filter: drop-shadow(0 0 8px rgba(92, 198, 252, 0.28)); }
-}
-
-/* Clouds stay locked on the exact same vertical line (y: 35px), compact (30px wide),
-   drift gently OUTWARD only, and fade slowly via SVG opacity — never sucked back in! */
-@keyframes op-rocket-dust-fade {
-  0% {
-    background-position: center 0px, center 52px, 52px 35px, 94px 35px;
-    background-size:     52px 56px,  22px 24px,  30px 15px, 30px 15px;
-    background-image:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='7' y='0' width='2' height='2' fill='%23FFFFFF'/%3E%3Crect x='6' y='2' width='4' height='2' fill='%235CC6FC'/%3E%3Crect x='5' y='4' width='6' height='1' fill='%234285F4'/%3E%3Crect x='3' y='5' width='10' height='1' fill='%234285F4'/%3E%3Crect x='1' y='6' width='14' height='2' fill='%235CC6FC'/%3E%3Crect x='0' y='7' width='16' height='1' fill='%239B72CB'/%3E%3Crect x='3' y='8' width='10' height='2' fill='%234285F4'/%3E%3Crect x='5' y='10' width='6' height='2' fill='%239B72CB'/%3E%3Crect x='6' y='12' width='4' height='1' fill='%23C084FC'/%3E%3Crect x='7' y='13' width='2' height='1' fill='%23F472B6'/%3E%3Crect x='6' y='6' width='1' height='2' fill='%230F172A'/%3E%3Crect x='9' y='6' width='1' height='2' fill='%230F172A'/%3E%3Crect x='7' y='5' width='2' height='1' fill='%23FFFFFF'/%3E%3Crect x='5' y='14' width='2' height='2' fill='%237C5CBF'/%3E%3Crect x='9' y='14' width='2' height='2' fill='%237C5CBF'/%3E%3C/svg%3E"),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 22' shape-rendering='crispEdges'%3E%3Crect x='2' y='0' width='8' height='3' fill='%23FDE047'/%3E%3Crect x='3' y='0' width='6' height='5' fill='%23FFFFFF'/%3E%3Crect x='1' y='2' width='2' height='4' fill='%23FB923C'/%3E%3Crect x='9' y='2' width='2' height='4' fill='%23FB923C'/%3E%3Crect x='3' y='5' width='6' height='5' fill='%2338BDF8'/%3E%3Crect x='4' y='4' width='4' height='6' fill='%23FDE047'/%3E%3Crect x='4' y='10' width='4' height='4' fill='%23F472B6' opacity='0.88'/%3E%3Crect x='5' y='8' width='2' height='7' fill='%23FFFFFF'/%3E%3C/svg%3E"),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 10'%3E%3C/svg%3E"),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 10'%3E%3C/svg%3E");
-  }
-  /* Keep dust completely hidden until exact ship impact (56% of 1.15s = 644ms -> 30.6% of 2.1s) */
-  30% {
-    background-position: center 0px, center 52px, 52px 35px, 94px 35px;
-    background-size:     52px 56px,  18px 18px,  30px 15px, 30px 15px;
-    background-image:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='7' y='0' width='2' height='2' fill='%23FFFFFF'/%3E%3Crect x='6' y='2' width='4' height='2' fill='%235CC6FC'/%3E%3Crect x='5' y='4' width='6' height='1' fill='%234285F4'/%3E%3Crect x='3' y='5' width='10' height='1' fill='%234285F4'/%3E%3Crect x='1' y='6' width='14' height='2' fill='%235CC6FC'/%3E%3Crect x='0' y='7' width='16' height='1' fill='%239B72CB'/%3E%3Crect x='3' y='8' width='10' height='2' fill='%234285F4'/%3E%3Crect x='5' y='10' width='6' height='2' fill='%239B72CB'/%3E%3Crect x='6' y='12' width='4' height='1' fill='%23C084FC'/%3E%3Crect x='7' y='13' width='2' height='1' fill='%23F472B6'/%3E%3Crect x='6' y='6' width='1' height='2' fill='%230F172A'/%3E%3Crect x='9' y='6' width='1' height='2' fill='%230F172A'/%3E%3Crect x='7' y='5' width='2' height='1' fill='%23FFFFFF'/%3E%3Crect x='5' y='14' width='2' height='2' fill='%237C5CBF'/%3E%3Crect x='9' y='14' width='2' height='2' fill='%237C5CBF'/%3E%3C/svg%3E"),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 22' shape-rendering='crispEdges'%3E%3Crect x='2' y='0' width='8' height='3' fill='%23FDE047'/%3E%3Crect x='3' y='0' width='6' height='5' fill='%23FFFFFF'/%3E%3Crect x='1' y='2' width='2' height='4' fill='%23FB923C'/%3E%3Crect x='9' y='2' width='2' height='4' fill='%23FB923C'/%3E%3Crect x='3' y='5' width='6' height='5' fill='%2338BDF8'/%3E%3C/svg%3E"),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 10'%3E%3C/svg%3E"),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 10'%3E%3C/svg%3E");
-  }
-  /* Exact impact frame: clouds pop compact & crisp right on rim y: 35px */
-  32% {
-    background-position: center 0px, center 52px, 50px 35px, 96px 35px;
-    background-size:     52px 56px,  14px 12px,  30px 15px, 30px 15px;
-    background-image:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='7' y='0' width='2' height='2' fill='%23FFFFFF'/%3E%3Crect x='6' y='2' width='4' height='2' fill='%235CC6FC'/%3E%3Crect x='5' y='4' width='6' height='1' fill='%234285F4'/%3E%3Crect x='3' y='5' width='10' height='1' fill='%234285F4'/%3E%3Crect x='1' y='6' width='14' height='2' fill='%235CC6FC'/%3E%3Crect x='0' y='7' width='16' height='1' fill='%239B72CB'/%3E%3Crect x='3' y='8' width='10' height='2' fill='%234285F4'/%3E%3Crect x='5' y='10' width='6' height='2' fill='%239B72CB'/%3E%3Crect x='6' y='12' width='4' height='1' fill='%23C084FC'/%3E%3Crect x='7' y='13' width='2' height='1' fill='%23F472B6'/%3E%3Crect x='6' y='6' width='1' height='2' fill='%230F172A'/%3E%3Crect x='9' y='6' width='1' height='2' fill='%230F172A'/%3E%3Crect x='7' y='5' width='2' height='1' fill='%23FFFFFF'/%3E%3Crect x='5' y='14' width='2' height='2' fill='%237C5CBF'/%3E%3Crect x='9' y='14' width='2' height='2' fill='%237C5CBF'/%3E%3C/svg%3E"),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 22' shape-rendering='crispEdges'%3E%3Crect x='2' y='0' width='8' height='3' fill='%23FDE047'/%3E%3Crect x='3' y='0' width='6' height='5' fill='%23FFFFFF'/%3E%3Crect x='1' y='2' width='2' height='4' fill='%23FB923C'/%3E%3Crect x='9' y='2' width='2' height='4' fill='%23FB923C'/%3E%3Crect x='3' y='5' width='6' height='5' fill='%2338BDF8'/%3E%3C/svg%3E"),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 10' shape-rendering='crispEdges' opacity='0.9'%3E%3Crect x='8' y='2' width='5' height='4' fill='%23E2E8F0'/%3E%3Crect x='4' y='4' width='6' height='4' fill='%23CBD5E1'/%3E%3Crect x='10' y='4' width='7' height='4' fill='%23F8FAFC'/%3E%3Crect x='1' y='6' width='5' height='3' fill='%2394A3B8'/%3E%3Crect x='6' y='7' width='9' height='2' fill='%23E2E8F0'/%3E%3C/svg%3E"),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 10' shape-rendering='crispEdges' opacity='0.9'%3E%3Crect x='5' y='2' width='5' height='4' fill='%23E2E8F0'/%3E%3Crect x='8' y='4' width='6' height='4' fill='%23CBD5E1'/%3E%3Crect x='1' y='4' width='7' height='4' fill='%23F8FAFC'/%3E%3Crect x='12' y='6' width='5' height='3' fill='%2394A3B8'/%3E%3Crect x='3' y='7' width='9' height='2' fill='%23E2E8F0'/%3E%3C/svg%3E");
-  }
-  /* Gentle outward drift on same flat line, opacity 0.7 */
-  44% {
-    background-position: center 0px, center 52px, 40px 35px, 106px 35px;
-    background-size:     52px 56px,  0px 0px,    30px 15px, 30px 15px;
-    background-image:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='7' y='0' width='2' height='2' fill='%23FFFFFF'/%3E%3Crect x='6' y='2' width='4' height='2' fill='%235CC6FC'/%3E%3Crect x='5' y='4' width='6' height='1' fill='%234285F4'/%3E%3Crect x='3' y='5' width='10' height='1' fill='%234285F4'/%3E%3Crect x='1' y='6' width='14' height='2' fill='%235CC6FC'/%3E%3Crect x='0' y='7' width='16' height='1' fill='%239B72CB'/%3E%3Crect x='3' y='8' width='10' height='2' fill='%234285F4'/%3E%3Crect x='5' y='10' width='6' height='2' fill='%239B72CB'/%3E%3Crect x='6' y='12' width='4' height='1' fill='%23C084FC'/%3E%3Crect x='7' y='13' width='2' height='1' fill='%23F472B6'/%3E%3Crect x='6' y='6' width='1' height='2' fill='%230F172A'/%3E%3Crect x='9' y='6' width='1' height='2' fill='%230F172A'/%3E%3Crect x='7' y='5' width='2' height='1' fill='%23FFFFFF'/%3E%3Crect x='5' y='14' width='2' height='2' fill='%237C5CBF'/%3E%3Crect x='9' y='14' width='2' height='2' fill='%237C5CBF'/%3E%3C/svg%3E"),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 22'%3E%3C/svg%3E"),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 10' shape-rendering='crispEdges' opacity='0.7'%3E%3Crect x='8' y='2' width='5' height='4' fill='%23E2E8F0'/%3E%3Crect x='4' y='4' width='6' height='4' fill='%23CBD5E1'/%3E%3Crect x='10' y='4' width='7' height='4' fill='%23F8FAFC'/%3E%3Crect x='1' y='6' width='5' height='3' fill='%2394A3B8'/%3E%3Crect x='6' y='7' width='9' height='2' fill='%23E2E8F0'/%3E%3C/svg%3E"),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 10' shape-rendering='crispEdges' opacity='0.7'%3E%3Crect x='5' y='2' width='5' height='4' fill='%23E2E8F0'/%3E%3Crect x='8' y='4' width='6' height='4' fill='%23CBD5E1'/%3E%3Crect x='1' y='4' width='7' height='4' fill='%23F8FAFC'/%3E%3Crect x='12' y='6' width='5' height='3' fill='%2394A3B8'/%3E%3Crect x='3' y='7' width='9' height='2' fill='%23E2E8F0'/%3E%3C/svg%3E");
-  }
-  /* Slow fade in place, opacity 0.45 */
-  64% {
-    background-position: center 0px, center 52px, 34px 35px, 112px 35px;
-    background-size:     52px 56px,  0px 0px,    30px 15px, 30px 15px;
-    background-image:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='7' y='0' width='2' height='2' fill='%23FFFFFF'/%3E%3Crect x='6' y='2' width='4' height='2' fill='%235CC6FC'/%3E%3Crect x='5' y='4' width='6' height='1' fill='%234285F4'/%3E%3Crect x='3' y='5' width='10' height='1' fill='%234285F4'/%3E%3Crect x='1' y='6' width='14' height='2' fill='%235CC6FC'/%3E%3Crect x='0' y='7' width='16' height='1' fill='%239B72CB'/%3E%3Crect x='3' y='8' width='10' height='2' fill='%234285F4'/%3E%3Crect x='5' y='10' width='6' height='2' fill='%239B72CB'/%3E%3Crect x='6' y='12' width='4' height='1' fill='%23C084FC'/%3E%3Crect x='7' y='13' width='2' height='1' fill='%23F472B6'/%3E%3Crect x='6' y='6' width='1' height='2' fill='%230F172A'/%3E%3Crect x='9' y='6' width='1' height='2' fill='%230F172A'/%3E%3Crect x='7' y='5' width='2' height='1' fill='%23FFFFFF'/%3E%3Crect x='5' y='14' width='2' height='2' fill='%237C5CBF'/%3E%3Crect x='9' y='14' width='2' height='2' fill='%237C5CBF'/%3E%3C/svg%3E"),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 22'%3E%3C/svg%3E"),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 10' shape-rendering='crispEdges' opacity='0.45'%3E%3Crect x='8' y='2' width='5' height='4' fill='%23E2E8F0'/%3E%3Crect x='4' y='4' width='6' height='4' fill='%23CBD5E1'/%3E%3Crect x='10' y='4' width='7' height='4' fill='%23F8FAFC'/%3E%3Crect x='1' y='6' width='5' height='3' fill='%2394A3B8'/%3E%3Crect x='6' y='7' width='9' height='2' fill='%23E2E8F0'/%3E%3C/svg%3E"),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 10' shape-rendering='crispEdges' opacity='0.45'%3E%3Crect x='5' y='2' width='5' height='4' fill='%23E2E8F0'/%3E%3Crect x='8' y='4' width='6' height='4' fill='%23CBD5E1'/%3E%3Crect x='1' y='4' width='7' height='4' fill='%23F8FAFC'/%3E%3Crect x='12' y='6' width='5' height='3' fill='%2394A3B8'/%3E%3Crect x='3' y='7' width='9' height='2' fill='%23E2E8F0'/%3E%3C/svg%3E");
-  }
-  /* Thin wisps dissolving gently, opacity 0.2 */
-  84% {
-    background-position: center 0px, center 52px, 31px 35px, 115px 35px;
-    background-size:     52px 56px,  0px 0px,    30px 15px, 30px 15px;
-    background-image:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='7' y='0' width='2' height='2' fill='%23FFFFFF'/%3E%3Crect x='6' y='2' width='4' height='2' fill='%235CC6FC'/%3E%3Crect x='5' y='4' width='6' height='1' fill='%234285F4'/%3E%3Crect x='3' y='5' width='10' height='1' fill='%234285F4'/%3E%3Crect x='1' y='6' width='14' height='2' fill='%235CC6FC'/%3E%3Crect x='0' y='7' width='16' height='1' fill='%239B72CB'/%3E%3Crect x='3' y='8' width='10' height='2' fill='%234285F4'/%3E%3Crect x='5' y='10' width='6' height='2' fill='%239B72CB'/%3E%3Crect x='6' y='12' width='4' height='1' fill='%23C084FC'/%3E%3Crect x='7' y='13' width='2' height='1' fill='%23F472B6'/%3E%3Crect x='6' y='6' width='1' height='2' fill='%230F172A'/%3E%3Crect x='9' y='6' width='1' height='2' fill='%230F172A'/%3E%3Crect x='7' y='5' width='2' height='1' fill='%23FFFFFF'/%3E%3Crect x='5' y='14' width='2' height='2' fill='%237C5CBF'/%3E%3Crect x='9' y='14' width='2' height='2' fill='%237C5CBF'/%3E%3C/svg%3E"),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 22'%3E%3C/svg%3E"),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 10' shape-rendering='crispEdges' opacity='0.2'%3E%3Crect x='8' y='2' width='5' height='4' fill='%23E2E8F0'/%3E%3Crect x='4' y='4' width='6' height='4' fill='%23CBD5E1'/%3E%3Crect x='10' y='4' width='7' height='4' fill='%23F8FAFC'/%3E%3Crect x='1' y='6' width='5' height='3' fill='%2394A3B8'/%3E%3Crect x='6' y='7' width='9' height='2' fill='%23E2E8F0'/%3E%3C/svg%3E"),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 10' shape-rendering='crispEdges' opacity='0.2'%3E%3Crect x='5' y='2' width='5' height='4' fill='%23E2E8F0'/%3E%3Crect x='8' y='4' width='6' height='4' fill='%23CBD5E1'/%3E%3Crect x='1' y='4' width='7' height='4' fill='%23F8FAFC'/%3E%3Crect x='12' y='6' width='5' height='3' fill='%2394A3B8'/%3E%3Crect x='3' y='7' width='9' height='2' fill='%23E2E8F0'/%3E%3C/svg%3E");
-  }
-  /* Completely gone in place (zero sucking back into rocket!) */
-  100% {
-    background-position: center 0px, center 52px, 30px 35px, 116px 35px;
-    background-size:     52px 56px,  0px 0px,    30px 15px, 30px 15px;
-    background-image:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='7' y='0' width='2' height='2' fill='%23FFFFFF'/%3E%3Crect x='6' y='2' width='4' height='2' fill='%235CC6FC'/%3E%3Crect x='5' y='4' width='6' height='1' fill='%234285F4'/%3E%3Crect x='3' y='5' width='10' height='1' fill='%234285F4'/%3E%3Crect x='1' y='6' width='14' height='2' fill='%235CC6FC'/%3E%3Crect x='0' y='7' width='16' height='1' fill='%239B72CB'/%3E%3Crect x='3' y='8' width='10' height='2' fill='%234285F4'/%3E%3Crect x='5' y='10' width='6' height='2' fill='%239B72CB'/%3E%3Crect x='6' y='12' width='4' height='1' fill='%23C084FC'/%3E%3Crect x='7' y='13' width='2' height='1' fill='%23F472B6'/%3E%3Crect x='6' y='6' width='1' height='2' fill='%230F172A'/%3E%3Crect x='9' y='6' width='1' height='2' fill='%230F172A'/%3E%3Crect x='7' y='5' width='2' height='1' fill='%23FFFFFF'/%3E%3Crect x='5' y='14' width='2' height='2' fill='%237C5CBF'/%3E%3Crect x='9' y='14' width='2' height='2' fill='%237C5CBF'/%3E%3C/svg%3E"),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 22'%3E%3C/svg%3E"),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 10'%3E%3C/svg%3E"),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 10'%3E%3C/svg%3E");
-  }
-}
-
-/* F2 alien landing: watches a beat, then follows smoothly on a clean curved arc */
-@keyframes op-alien-land-pos {
-  0%   { translate: 13px -23px; rotate: -1.5deg; animation-timing-function: ease-out; }
-  24%  { translate: 11px -22px; rotate: 2deg; animation-timing-function: cubic-bezier(0.32, 0.04, 0.25, 1); }
-  72%  { translate: 1px 0.8px;  rotate: -4deg; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
-  100% { translate: 0px 0px;    rotate: 0deg; }
-}
-
-@keyframes op-alien-land-scale {
-  0%   { scale: 0.84 0.88; animation-timing-function: ease-out; }
-  24%  { scale: 0.86 0.9;  animation-timing-function: cubic-bezier(0.32, 0.04, 0.25, 1); }
-  72%  { scale: 1.04 0.96; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
-  100% { scale: 1 1; }
-}
-
-/* ==========================================================================
    CALM IDLE (waiting peacefully for the next takeoff)
    Uses `transform` so `translate`/`scale`/`rotate` remain owned by transitions.
    ========================================================================== */
@@ -663,11 +515,6 @@ div:has(> .surface-composer-card) > :first-child::after {
   0%, 100% { transform: translate(0px, 0px); }
   45%      { transform: translate(-0.8px, -2.8px); }
   75%      { transform: translate(0.6px, -1.2px); }
-}
-@keyframes op-alien-idle-rot {
-  0%, 100% { transform: rotate(0deg); }
-  30%      { transform: rotate(1.4deg); }
-  70%      { transform: rotate(-1.6deg); }
 }
 
 /* Alien pupils rest mostly still in idle, with occasional irregular glances */
@@ -749,12 +596,12 @@ div:has(> .surface-composer-card) > :first-child::after {
 
 @keyframes op-rocket-flame {
   0%, 100% {
-    background-position: center 0px, center 0px, center 52px, 50px 35px, 96px 35px;
-    background-size:     52px 56px,  52px 56px,  23px 31px,  0px 0px,   0px 0px;
+    background-position: center 0px, center 52px, 50px 35px, 96px 35px;
+    background-size:     52px 56px,  23px 31px,  0px 0px,   0px 0px;
   }
   50% {
-    background-position: center 0px, center 0px, center 53px, 50px 35px, 96px 35px;
-    background-size:     52px 56px,  52px 56px,  19px 25px,  0px 0px,   0px 0px;
+    background-position: center 0px, center 53px, 50px 35px, 96px 35px;
+    background-size:     52px 56px,  19px 25px,  0px 0px,   0px 0px;
   }
 }
 
@@ -843,82 +690,41 @@ div:has(> .surface-composer-card) > :first-child::after {
   0%, 100% { transform: translateY(0px); }
   50%      { transform: translateY(-3.5px); }
 }
-@keyframes op-rocket-ready-rot {
-  0%, 100% { transform: rotate(0deg); }
-  35%      { transform: rotate(-0.35deg); }
-  75%      { transform: rotate(0.35deg); }
-}
-@keyframes op-rocket-ready-flame-in {
-  0%, 100% {
-    background-position: center 0px, center 0px, center 52px, 50px 35px, 96px 35px;
-  }
-}
 @keyframes op-rocket-ready-flame {
   0%, 100% {
-    background-position: center 0px, center 0px, center 52px, 50px 35px, 96px 35px;
+    background-position: center 0px, center 52px, 50px 35px, 96px 35px;
   }
   50% {
-    background-position: center 0px, center 0px, center 54px, 50px 35px, 96px 35px;
+    background-position: center 0px, center 54px, 50px 35px, 96px 35px;
   }
-}
-@keyframes op-rocket-ready-glow-in {
-  0%   { filter: drop-shadow(0 0 8px rgba(92, 198, 252, 0.28)); }
-  100% { filter: drop-shadow(0 6px 10px rgba(78, 104, 246, 0.55)); }
-}
-@keyframes op-rocket-ready-glow {
-  0%, 100% { filter: drop-shadow(0 6px 10px rgba(78, 104, 246, 0.55)); }
-  50%      { filter: drop-shadow(0 8px 14px rgba(130, 80, 244, 0.65)) brightness(1.04); }
-}
-@keyframes op-alien-ready-lift {
-  0%   { translate: 0px 0px; scale: 1 1; rotate: 0deg; }
-  100% { translate: 1px -17.5px; scale: 0.97 1.03; rotate: -1.5deg; }
-}
-@keyframes op-alien-ready-pos {
-  0%, 100% { translate: 1px -17.5px; rotate: -1.5deg; }
-  50%      { translate: 2px -20.5px; rotate: 2deg; }
-}
-@keyframes op-alien-ready-glow-in {
-  0%   { filter: drop-shadow(0 0 6px rgba(52, 211, 153, 0.28)); }
-  100% { filter: drop-shadow(0 4px 8px rgba(52, 211, 153, 0.45)); }
-}
-@keyframes op-alien-ready-glow {
-  0%, 100% { filter: drop-shadow(0 4px 8px rgba(52, 211, 153, 0.45)); }
-  50%      { filter: drop-shadow(0 6px 11px rgba(110, 231, 183, 0.58)) brightness(1.04); }
 }
 
 /* Typing state ONLY runs when nothing is running and no message is queued above the composer */
-body:not(:has([data-testid="input-cancel-button"])):not(:has([data-agy-sb-running="true"][aria-current="page"])):not(:has([data-agy-sb-running="true"] [aria-current="page"])) div:has(> .surface-composer-card):has(> .surface-composer-card:first-child):not(:has(button[aria-label*="stop" i]:not(:disabled))):has(textarea[placeholder]:not(:placeholder-shown)),
-body:not(:has([data-testid="input-cancel-button"])):not(:has([data-agy-sb-running="true"][aria-current="page"])):not(:has([data-agy-sb-running="true"] [aria-current="page"])) div:has(> .surface-composer-card):has(> .surface-composer-card:first-child):not(:has(button[aria-label*="stop" i]:not(:disabled))):has(button[aria-label*="send" i]:not(:disabled)),
-body:not(:has([data-testid="input-cancel-button"])):not(:has([data-agy-sb-running="true"][aria-current="page"])):not(:has([data-agy-sb-running="true"] [aria-current="page"])) div:has(> .surface-composer-card):has(> .surface-composer-card:first-child):not(:has(button[aria-label*="stop" i]:not(:disabled))):has([data-testid*="send" i]:not(:disabled)) {
+body:not(:has([data-testid="input-cancel-button"], [data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"])) div:has(> .surface-composer-card:first-child):has(textarea[placeholder]:not(:placeholder-shown), button[aria-label*="send" i]:not(:disabled), [data-testid*="send" i]:not(:disabled)) {
   --op-flight: 0;
   transition: --op-flight 0.3s ease-out;
 }
 
 /* Beat 2: shortly after lifting straight up, smoothly correct +5px right mid-air! */
-body:not(:has([data-testid="input-cancel-button"])):not(:has([data-agy-sb-running="true"][aria-current="page"])):not(:has([data-agy-sb-running="true"] [aria-current="page"])) div:has(> .surface-composer-card):has(> .surface-composer-card:first-child):not(:has(button[aria-label*="stop" i]:not(:disabled))):has(textarea[placeholder]:not(:placeholder-shown))::before,
-body:not(:has([data-testid="input-cancel-button"])):not(:has([data-agy-sb-running="true"][aria-current="page"])):not(:has([data-agy-sb-running="true"] [aria-current="page"])) div:has(> .surface-composer-card):has(> .surface-composer-card:first-child):not(:has(button[aria-label*="stop" i]:not(:disabled))):has(button[aria-label*="send" i]:not(:disabled))::before,
-body:not(:has([data-testid="input-cancel-button"])):not(:has([data-agy-sb-running="true"][aria-current="page"])):not(:has([data-agy-sb-running="true"] [aria-current="page"])) div:has(> .surface-composer-card):has(> .surface-composer-card:first-child):not(:has(button[aria-label*="stop" i]:not(:disabled))):has([data-testid*="send" i]:not(:disabled))::before {
+body:not(:has([data-testid="input-cancel-button"], [data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"])) div:has(> .surface-composer-card:first-child):has(textarea[placeholder]:not(:placeholder-shown), button[aria-label*="send" i]:not(:disabled), [data-testid*="send" i]:not(:disabled))::before {
   right: -246px;
   opacity: 0.72;
   transition: opacity 0.55s ease, right 0.95s cubic-bezier(0.37, 0, 0.63, 1) 0.18s;
 }
 
-body:not(:has([data-testid="input-cancel-button"])):not(:has([data-agy-sb-running="true"][aria-current="page"])):not(:has([data-agy-sb-running="true"] [aria-current="page"])) div:has(> .surface-composer-card):has(> .surface-composer-card:first-child):not(:has(button[aria-label*="stop" i]:not(:disabled))):has(textarea[placeholder]:not(:placeholder-shown))::after,
-body:not(:has([data-testid="input-cancel-button"])):not(:has([data-agy-sb-running="true"][aria-current="page"])):not(:has([data-agy-sb-running="true"] [aria-current="page"])) div:has(> .surface-composer-card):has(> .surface-composer-card:first-child):not(:has(button[aria-label*="stop" i]:not(:disabled))):has(button[aria-label*="send" i]:not(:disabled))::after,
-body:not(:has([data-testid="input-cancel-button"])):not(:has([data-agy-sb-running="true"][aria-current="page"])):not(:has([data-agy-sb-running="true"] [aria-current="page"])) div:has(> .surface-composer-card):has(> .surface-composer-card:first-child):not(:has(button[aria-label*="stop" i]:not(:disabled))):has([data-testid*="send" i]:not(:disabled))::after {
+body:not(:has([data-testid="input-cancel-button"], [data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"])) div:has(> .surface-composer-card:first-child):has(textarea[placeholder]:not(:placeholder-shown), button[aria-label*="send" i]:not(:disabled), [data-testid*="send" i]:not(:disabled))::after {
   right: -246px;
   transition: opacity 0.5s ease, right 0.95s cubic-bezier(0.37, 0, 0.63, 1) 0.18s;
 }
 
-body:not(:has([data-testid="input-cancel-button"])):not(:has([data-agy-sb-running="true"][aria-current="page"])):not(:has([data-agy-sb-running="true"] [aria-current="page"])) div:has(> .surface-composer-card):has(> .surface-composer-card:first-child):not(:has(button[aria-label*="stop" i]:not(:disabled))):has(textarea[placeholder]:not(:placeholder-shown)) > :first-child::before,
-body:not(:has([data-testid="input-cancel-button"])):not(:has([data-agy-sb-running="true"][aria-current="page"])):not(:has([data-agy-sb-running="true"] [aria-current="page"])) div:has(> .surface-composer-card):has(> .surface-composer-card:first-child):not(:has(button[aria-label*="stop" i]:not(:disabled))):has(button[aria-label*="send" i]:not(:disabled)) > :first-child::before,
-body:not(:has([data-testid="input-cancel-button"])):not(:has([data-agy-sb-running="true"][aria-current="page"])):not(:has([data-agy-sb-running="true"] [aria-current="page"])) div:has(> .surface-composer-card):has(> .surface-composer-card:first-child):not(:has(button[aria-label*="stop" i]:not(:disabled))):has([data-testid*="send" i]:not(:disabled)) > :first-child::before {
+body:not(:has([data-testid="input-cancel-button"], [data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"])) div:has(> .surface-composer-card:first-child):has(textarea[placeholder]:not(:placeholder-shown), button[aria-label*="send" i]:not(:disabled), [data-testid*="send" i]:not(:disabled)) > :first-child::before {
   right: -69px;
   translate: 0px -19.5px;
   scale: 0.985 1.015;
   rotate: 0deg;
   filter: drop-shadow(0 6px 10px rgba(78, 104, 246, 0.55));
-  background-size: 52px 56px, 52px 56px, 13px 12px, 0px 0px, 0px 0px;
+  background-size: 52px 56px, 13px 12px, 0px 0px, 0px 0px;
+  will-change: translate, rotate, scale, filter;
   transition:
     right 0.95s cubic-bezier(0.37, 0, 0.63, 1) 0.18s,
     translate 0.45s cubic-bezier(0.25, 0.85, 0.35, 1),
@@ -934,9 +740,7 @@ body:not(:has([data-testid="input-cancel-button"])):not(:has([data-agy-sb-runnin
 }
 
 /* Alien stays static on its idle spot while typing; eyes shift gently between 1 and 2 o'clock */
-body:not(:has([data-testid="input-cancel-button"])):not(:has([data-agy-sb-running="true"][aria-current="page"])):not(:has([data-agy-sb-running="true"] [aria-current="page"])) div:has(> .surface-composer-card):has(> .surface-composer-card:first-child):not(:has(button[aria-label*="stop" i]:not(:disabled))):has(textarea[placeholder]:not(:placeholder-shown)) > :first-child::after,
-body:not(:has([data-testid="input-cancel-button"])):not(:has([data-agy-sb-running="true"][aria-current="page"])):not(:has([data-agy-sb-running="true"] [aria-current="page"])) div:has(> .surface-composer-card):has(> .surface-composer-card:first-child):not(:has(button[aria-label*="stop" i]:not(:disabled))):has(button[aria-label*="send" i]:not(:disabled)) > :first-child::after,
-body:not(:has([data-testid="input-cancel-button"])):not(:has([data-agy-sb-running="true"][aria-current="page"])):not(:has([data-agy-sb-running="true"] [aria-current="page"])) div:has(> .surface-composer-card):has(> .surface-composer-card:first-child):not(:has(button[aria-label*="stop" i]:not(:disabled))):has([data-testid*="send" i]:not(:disabled)) > :first-child::after {
+body:not(:has([data-testid="input-cancel-button"], [data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"])) div:has(> .surface-composer-card:first-child):has(textarea[placeholder]:not(:placeholder-shown), button[aria-label*="send" i]:not(:disabled), [data-testid*="send" i]:not(:disabled)) > :first-child::after {
   right: 55px;
   translate: 0px 0px;
   rotate: 0deg;
@@ -946,34 +750,28 @@ body:not(:has([data-testid="input-cancel-button"])):not(:has([data-agy-sb-runnin
 
 /* Keep the same right anchor while flying (-1px nudge) so takeoff launches straight up */
 div:has(> .surface-composer-card):has([data-testid="input-cancel-button"]),
-div:has(> .surface-composer-card):has(button[aria-label*="stop" i]:not(:disabled)),
-body:has([data-agy-sb-running="true"][aria-current="page"]) div:has(> .surface-composer-card),
-body:has([data-agy-sb-running="true"] [aria-current="page"]) div:has(> .surface-composer-card) {
+body:has([data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"]) div:has(> .surface-composer-card) {
   --op-flight: 1;
   transition: --op-flight 0s;
 }
 
 div:has(> .surface-composer-card):has([data-testid="input-cancel-button"])::before,
 div:has(> .surface-composer-card):has([data-testid="input-cancel-button"])::after,
-div:has(> .surface-composer-card):has(button[aria-label*="stop" i]:not(:disabled))::before,
-div:has(> .surface-composer-card):has(button[aria-label*="stop" i]:not(:disabled))::after,
-body:has([data-agy-sb-running="true"][aria-current="page"]) div:has(> .surface-composer-card)::before,
-body:has([data-agy-sb-running="true"][aria-current="page"]) div:has(> .surface-composer-card)::after,
-body:has([data-agy-sb-running="true"] [aria-current="page"]) div:has(> .surface-composer-card)::before,
-body:has([data-agy-sb-running="true"] [aria-current="page"]) div:has(> .surface-composer-card)::after {
+body:has([data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"]) div:has(> .surface-composer-card)::before,
+body:has([data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"]) div:has(> .surface-composer-card)::after {
   right: -246px;
+  transition: opacity 0.7s ease 0.2s, right 0s;
 }
 
 div:has(> .surface-composer-card):has([data-testid="input-cancel-button"]) > :first-child::before,
-div:has(> .surface-composer-card):has(button[aria-label*="stop" i]:not(:disabled)) > :first-child::before,
-body:has([data-agy-sb-running="true"][aria-current="page"]) div:has(> .surface-composer-card) > :first-child::before,
-body:has([data-agy-sb-running="true"] [aria-current="page"]) div:has(> .surface-composer-card) > :first-child::before {
+body:has([data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"]) div:has(> .surface-composer-card) > :first-child::before {
   right: -69px;
   translate: 0px -42px;
   scale: 0.945 1.065;
   rotate: 0deg;
   filter: drop-shadow(0 12px 14px rgba(56, 189, 248, 0.58));
   transform-origin: center 4px;
+  will-change: translate, rotate, scale, filter;
   animation:
     op-rocket-launch 0.48s linear 1 forwards,
     op-rocket-drift-pos 4.7s ease-in-out 0.48s infinite,
@@ -984,13 +782,12 @@ body:has([data-agy-sb-running="true"] [aria-current="page"]) div:has(> .surface-
 }
 
 div:has(> .surface-composer-card):has([data-testid="input-cancel-button"]) > :first-child::after,
-div:has(> .surface-composer-card):has(button[aria-label*="stop" i]:not(:disabled)) > :first-child::after,
-body:has([data-agy-sb-running="true"][aria-current="page"]) div:has(> .surface-composer-card) > :first-child::after,
-body:has([data-agy-sb-running="true"] [aria-current="page"]) div:has(> .surface-composer-card) > :first-child::after {
+body:has([data-agy-sb-running="true"][aria-current="page"], [data-agy-sb-running="true"] [aria-current="page"]) div:has(> .surface-composer-card) > :first-child::after {
   right: 50px;
   translate: 13px -23px;
   scale: 0.84 0.88;
   rotate: -1.5deg;
+  will-change: translate, rotate, scale, filter;
   animation:
     op-alien-launch 0.95s linear 0.12s 1 forwards,
     op-alien-wander-pos 5.3s ease-in-out 1.07s infinite,
@@ -1030,11 +827,10 @@ body:has([data-agy-sb-running="true"] [aria-current="page"]) div:has(> .surface-
   div:has(> .surface-composer-card)::before,
   div:has(> .surface-composer-card)::after,
   div:has(> .surface-composer-card) > :first-child::before,
-  div:has(> .surface-composer-card) > :first-child::after,
-  div:has(> .surface-composer-card [data-testid="input-cancel-button"]) > :first-child::before,
-  div:has(> .surface-composer-card [data-testid="input-cancel-button"]) > :first-child::after {
-    animation: none;
-    will-change: auto;
+  div:has(> .surface-composer-card) > :first-child::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    will-change: auto !important;
   }
 }
 ```
